@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     "home nursing Patna",
   ],
   icons: {
-    icon: assetPath("/images/vaidya24-logo-vertical.png"),
-    apple: assetPath("/images/vaidya24-logo-vertical.png"),
+    icon: assetPath("/images/vaidya24-icon.png"),
+    apple: assetPath("/images/vaidya24-icon.png"),
   },
   openGraph: {
     type: "website",

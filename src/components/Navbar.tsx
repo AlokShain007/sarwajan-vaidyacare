@@ -79,17 +79,17 @@ export function Navbar() {
       )}
 
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-3 shrink-0">
             <Image
               src={assetPath("/images/vaidya24-logo-horizontal.png")}
               alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
-              width={160}
-              height={64}
+              width={210}
+              height={78}
               priority
-              className="h-11 w-auto object-contain"
+              className="h-14 sm:h-16 w-auto object-contain"
             />
-            <div className="hidden sm:flex flex-col leading-tight border-l border-brand-border pl-2.5">
+            <div className="hidden sm:flex flex-col leading-tight border-l border-brand-border pl-3">
               <span className="text-sm font-extrabold text-brand-ink tracking-tight">
                 SARWAJAN VAIDYACARE
               </span>

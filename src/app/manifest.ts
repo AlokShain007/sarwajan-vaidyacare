@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0F6B4E",
     icons: [
       {
-        src: assetPath("/images/vaidya24-logo-vertical.png"),
+        src: assetPath("/images/vaidya24-icon.png"),
         sizes: "any",
         type: "image/png",
       },
