@@ -1,10 +1,15 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { COMPANY_INFO } from "@/lib/company";
 import { assetPath } from "@/lib/assets";
+import { useLanguage } from "./LanguageProvider";
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="bg-brand-ink text-white mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -35,27 +40,27 @@ export function Footer() {
 
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-teal-300 mb-3">
-            Care Modules
+            {t.footer.careModules}
           </h3>
           <ul className="space-y-2 text-sm text-slate-200">
             <li>
               <Link href="/home-healthcare" className="hover:text-teal-300">
-                Home Healthcare & Nursing
+                {t.nav.homeCare}
               </Link>
             </li>
             <li>
               <Link href="/doctor-consultation" className="hover:text-teal-300">
-                Doctor Consultation
+                {t.nav.doctors}
               </Link>
             </li>
             <li>
               <Link href="/ayurvedic-wellness" className="hover:text-teal-300">
-                Ayurvedic & Wellness
+                {t.nav.ayurveda}
               </Link>
             </li>
             <li>
               <Link href="/elderly-care" className="hover:text-teal-300">
-                Vaidya 24 Elderly Care
+                {t.nav.elderCare}
               </Link>
             </li>
             <li>
@@ -68,27 +73,27 @@ export function Footer() {
 
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-teal-300 mb-3">
-            Platform & Policies
+            {t.footer.platformPolicies}
           </h3>
           <ul className="space-y-2 text-sm text-slate-200">
             <li>
               <Link href="/pricing" className="hover:text-teal-300">
-                Packages & Pricing
+                {t.nav.pricing}
               </Link>
             </li>
             <li>
               <Link href="/book" className="hover:text-teal-300">
-                Book a Service
+                {t.nav.bookCare}
               </Link>
             </li>
             <li>
               <Link href="/bookings" className="hover:text-teal-300">
-                My Bookings
+                {t.nav.bookings}
               </Link>
             </li>
             <li>
               <Link href="/faq" className="hover:text-teal-300">
-                Frequently Asked Questions
+                FAQ
               </Link>
             </li>
             <li>
@@ -120,14 +125,13 @@ export function Footer() {
             />
           </div>
           <p className="text-xs text-slate-300 leading-relaxed">
-            <strong>Emergency Notice:</strong> For life-threatening emergencies, immediately call
-            national emergency <strong>112</strong> or ambulance <strong>108</strong>.
+            <strong>{t.footer.emergencyTitle}</strong> {t.footer.emergencyBody}
           </p>
           <p className="text-xs text-slate-300">
             Support: {COMPANY_INFO.supportEmail}
             <br />
             <Link href="/contact" className="text-teal-300 underline">
-              Contact & Grievance Desk →
+              {t.footer.contactLink}
             </Link>
           </p>
         </div>
@@ -136,12 +140,11 @@ export function Footer() {
       <div className="border-t border-white/10 py-4 px-4 sm:px-6 text-xs text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>
-            © {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.
+            © {new Date().getFullYear()} {COMPANY_INFO.legalName}. {t.footer.rights}
           </p>
-          <p>Independent Platform · Built for Bihar & India</p>
+          <p>{t.footer.builtFor}</p>
         </div>
       </div>
     </footer>
   );
 }
-

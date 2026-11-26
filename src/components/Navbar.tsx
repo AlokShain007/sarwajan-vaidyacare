@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { assetPath } from "@/lib/assets";
 import { ThemeSwitcher } from "./ThemeSwitcher";
+import { LanguageToggle } from "./LanguageToggle";
+import { useLanguage } from "./LanguageProvider";
 
 interface SessionUser {
   id: string;
@@ -24,20 +26,21 @@ interface SessionUser {
   role: "CUSTOMER" | "STAFF" | "ADMIN";
 }
 
-const DESKTOP_LINKS = [
-  { href: "/services", label: "Services" },
-  { href: "/home-healthcare", label: "Home Care" },
-  { href: "/doctor-consultation", label: "Doctors" },
-  { href: "/ayurvedic-wellness", label: "Ayurveda" },
-  { href: "/elderly-care", label: "Elder Care" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/about", label: "About" },
-];
-
 export function Navbar() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [user, setUser] = useState<SessionUser | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const desktopLinks = [
+    { href: "/services", label: t.nav.services },
+    { href: "/home-healthcare", label: t.nav.homeCare },
+    { href: "/doctor-consultation", label: t.nav.doctors },
+    { href: "/ayurvedic-wellness", label: t.nav.ayurveda },
+    { href: "/elderly-care", label: t.nav.elderCare },
+    { href: "/pricing", label: t.nav.pricing },
+    { href: "/about", label: t.nav.about },
+  ];
 
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_VIEW_ONLY === "true") return;
@@ -57,16 +60,14 @@ export function Navbar() {
     <>
       <div className="bg-brand-green-dark text-white text-xs py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <p className="font-medium">
-            SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED · Patna, Bihar
-          </p>
+          <p className="font-medium">{t.topNotice}</p>
           <div className="flex items-center gap-4">
             <Link
               href="/emergency-assistance"
               className="inline-flex items-center gap-1 font-semibold text-amber-200 hover:text-white transition-colors"
             >
               <PhoneCall className="w-3.5 h-3.5" />
-              Medical Emergency? Call 112 / 108
+              {t.emergencyCall}
             </Link>
           </div>
         </div>
@@ -74,14 +75,13 @@ export function Navbar() {
 
       {process.env.NEXT_PUBLIC_VIEW_ONLY === "true" && (
         <div className="bg-amber-100 border-b border-amber-300 text-amber-950 text-xs py-1.5 px-4 text-center font-semibold">
-          Static View-Only Preview (GitHub Pages) — Interactive booking submissions, login, and
-          admin database updates require Vercel + PostgreSQL deployment.
+          {t.viewOnlyBanner}
         </div>
       )}
 
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-brand-border shadow-sm">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 min-w-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2.5">
+          <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
             <div className="logo-surface rounded-xl px-1.5 py-0.5 shrink-0">
               <Image
                 src={assetPath("/images/vaidya24-logo-horizontal.png")}
@@ -102,14 +102,14 @@ export function Navbar() {
             </div>
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-1 text-[13px] font-semibold text-brand-ink">
-            {DESKTOP_LINKS.map((item) => {
+          <nav className="hidden xl:flex items-center gap-0.5 text-[13px] font-semibold text-brand-ink">
+            {desktopLinks.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap px-2.5 py-1.5 rounded-lg transition-colors ${
+                  className={`whitespace-nowrap px-2 py-1.5 rounded-lg transition-colors ${
                     active
                       ? "bg-brand-green-light text-brand-green font-bold"
                       : "hover:bg-brand-surface hover:text-brand-green"
@@ -121,7 +121,8 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2 shrink-0">
+          <div className="hidden md:flex items-center gap-1.5 shrink-0">
+            <LanguageToggle />
             <ThemeSwitcher />
             <Link
               href="/bookings"
@@ -131,7 +132,7 @@ export function Navbar() {
                   : "text-brand-ink hover:bg-brand-surface hover:text-brand-green"
               }`}
             >
-              Bookings
+              {t.nav.bookings}
             </Link>
             {user?.role === "ADMIN" && (
               <Link
@@ -139,27 +140,28 @@ export function Navbar() {
                 className="whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-2 text-[13px] font-semibold rounded-lg bg-brand-green-light text-brand-green border border-brand-border"
               >
                 <LayoutDashboard className="w-3.5 h-3.5" />
-                Admin
+                {t.nav.admin}
               </Link>
             )}
             <Link
               href={user ? "/bookings" : "/login"}
-              className="whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold rounded-xl border border-brand-border hover:bg-brand-surface transition-colors"
+              className="whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-2 text-[13px] font-semibold rounded-xl border border-brand-border hover:bg-brand-surface transition-colors"
             >
               <User className="w-3.5 h-3.5 text-brand-teal shrink-0" />
-              <span>{user ? user.name.split(" ")[0] : "Login"}</span>
+              <span>{user ? user.name.split(" ")[0] : t.nav.login}</span>
             </Link>
             <Link
               href="/book"
-              className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-bold rounded-xl bg-brand-green text-white hover:bg-brand-green-dark transition-colors shadow-sm"
+              className="whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-bold rounded-xl bg-brand-green text-white hover:bg-brand-green-dark transition-colors shadow-sm"
             >
               <CalendarPlus className="w-3.5 h-3.5 shrink-0" />
-              <span>Book Care</span>
+              <span>{t.nav.bookCare}</span>
             </Link>
           </div>
 
-          <div className="flex xl:hidden items-center gap-2 shrink-0">
-            <div className="md:hidden">
+          <div className="flex xl:hidden items-center gap-1.5 shrink-0">
+            <div className="md:hidden flex items-center gap-1.5">
+              <LanguageToggle compact />
               <ThemeSwitcher compact />
             </div>
             <button
@@ -177,18 +179,18 @@ export function Navbar() {
           <div className="xl:hidden border-t border-brand-border bg-white px-4 py-4 space-y-2 shadow-lg">
             <div className="grid grid-cols-2 gap-2">
               {[
-                { href: "/", label: "Home" },
-                { href: "/services", label: "All Services" },
-                { href: "/home-healthcare", label: "Home Healthcare" },
-                { href: "/doctor-consultation", label: "Doctor Consult" },
-                { href: "/ayurvedic-wellness", label: "Ayurvedic Care" },
-                { href: "/elderly-care", label: "Vaidya 24 Elder" },
-                { href: "/emergency-assistance", label: "Emergency Support" },
-                { href: "/pricing", label: "Packages & Pricing" },
-                { href: "/about", label: "About Us" },
-                { href: "/faq", label: "FAQs" },
+                { href: "/", label: t.nav.home },
+                { href: "/services", label: t.nav.services },
+                { href: "/home-healthcare", label: t.nav.homeCare },
+                { href: "/doctor-consultation", label: t.nav.doctors },
+                { href: "/ayurvedic-wellness", label: t.nav.ayurveda },
+                { href: "/elderly-care", label: t.nav.elderCare },
+                { href: "/emergency-assistance", label: "Emergency" },
+                { href: "/pricing", label: t.nav.pricing },
+                { href: "/about", label: t.nav.about },
+                { href: "/faq", label: "FAQ" },
                 { href: "/contact", label: "Contact" },
-                { href: user ? "/bookings" : "/login", label: user ? "My Bookings" : "Login / Register" },
+                { href: user ? "/bookings" : "/login", label: user ? t.nav.bookings : t.nav.login },
               ].map((link) => (
                 <Link
                   key={link.href}
@@ -206,7 +208,7 @@ export function Navbar() {
                 onClick={() => setDrawerOpen(false)}
                 className="flex-1 text-center py-3 rounded-xl bg-brand-green text-white font-bold text-sm"
               >
-                Book a Service
+                {t.nav.bookCare}
               </Link>
               {user?.role === "ADMIN" && (
                 <Link
@@ -214,7 +216,7 @@ export function Navbar() {
                   onClick={() => setDrawerOpen(false)}
                   className="px-4 py-3 rounded-xl bg-brand-teal text-white font-bold text-sm"
                 >
-                  Admin
+                  {t.nav.admin}
                 </Link>
               )}
             </div>
@@ -229,17 +231,21 @@ export function Navbar() {
       >
         <div className="grid grid-cols-5 h-14">
           {[
-            { href: "/", label: "Home", icon: Home },
-            { href: "/services", label: "Services", icon: Stethoscope },
-            { href: "/book", label: "Book", icon: CalendarPlus },
-            { href: "/bookings", label: "Bookings", icon: CalendarCheck },
-            { href: user?.role === "ADMIN" ? "/admin" : user ? "/bookings" : "/login", label: user?.role === "ADMIN" ? "Admin" : "Account", icon: User },
+            { href: "/", label: t.nav.home, icon: Home },
+            { href: "/services", label: t.nav.services, icon: Stethoscope },
+            { href: "/book", label: t.nav.bookShort, icon: CalendarPlus },
+            { href: "/bookings", label: t.nav.bookings, icon: CalendarCheck },
+            {
+              href: user?.role === "ADMIN" ? "/admin" : user ? "/bookings" : "/login",
+              label: user?.role === "ADMIN" ? t.nav.admin : t.nav.account,
+              icon: User,
+            },
           ].map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
             return (
               <Link
-                key={item.label}
+                key={item.href}
                 href={item.href}
                 className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors ${
                   active ? "text-brand-green" : "text-brand-muted"
@@ -255,4 +261,3 @@ export function Navbar() {
     </>
   );
 }
-

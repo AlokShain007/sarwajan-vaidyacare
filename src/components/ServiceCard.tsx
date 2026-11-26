@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,6 +7,7 @@ import { ArrowRight, Clock, FileCheck2 } from "lucide-react";
 import type { SeedCategory, SeedService } from "@/lib/seed-data";
 import { VERIFICATION_LABELS } from "@/lib/company";
 import { assetPath } from "@/lib/assets";
+import { useLanguage } from "./LanguageProvider";
 
 function getCardImage(moduleType: SeedCategory["moduleType"]): string {
   if (moduleType === "AYURVEDIC_WELLNESS") return "/images/real-ayurveda.jpg";
@@ -17,6 +20,7 @@ export function ServiceCard({
 }: {
   service: SeedService & { category: SeedCategory };
 }) {
+  const { t } = useLanguage();
   const badge = VERIFICATION_LABELS[service.verificationStatus];
 
   return (
@@ -67,12 +71,12 @@ export function ServiceCard({
         <div className="flex items-center justify-between text-xs text-brand-muted">
           <span className="inline-flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 text-brand-teal" />
-            ~{service.durationMinutes} mins
+            ~{service.durationMinutes} {t.cards.mins}
           </span>
           {service.requiresPrescription && (
             <span className="inline-flex items-center gap-1 font-semibold text-amber-700">
               <FileCheck2 className="w-3.5 h-3.5" />
-              Rx Required
+              {t.cards.rxRequired}
             </span>
           )}
         </div>
@@ -80,12 +84,12 @@ export function ServiceCard({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-base font-extrabold text-brand-green">
-              {service.basePriceInr !== null ? `₹${service.basePriceInr}` : "Rate Pending"}
+              {service.basePriceInr !== null ? `₹${service.basePriceInr}` : t.cards.ratePending}
             </p>
             <p className="text-[11px] text-brand-muted">
               {service.verificationStatus === "VERIFIED"
-                ? "Verified Rate"
-                : "Pending Verification"}
+                ? t.cards.verifiedRate
+                : t.cards.pendingVerification}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -93,13 +97,13 @@ export function ServiceCard({
               href={`/services/${service.slug}`}
               className="px-3 py-2 rounded-xl border border-brand-border text-xs font-bold text-brand-ink hover:bg-brand-surface"
             >
-              Details
+              {t.cards.details}
             </Link>
             <Link
               href={`/book?service=${encodeURIComponent(service.slug)}`}
               className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-brand-green text-white text-xs font-bold hover:bg-brand-green-dark"
             >
-              Book
+              {t.cards.book}
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -108,4 +112,3 @@ export function ServiceCard({
     </article>
   );
 }
-
