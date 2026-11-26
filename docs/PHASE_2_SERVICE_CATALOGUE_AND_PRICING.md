@@ -4,7 +4,7 @@
 **CIN:** U86900BR2026PTC089367  
 **Incorporation Date:** 6 November 2026  
 **Registered Office:** Road No. 5B, S K Vihar Colony, Beur, Patna, Phulwari, Bihar – 800002, India  
-**Reference Snapshot Source:** Offline archive (`README.txt`, captured `2026-11-25T11:57:46.425Z` from `https://www.immidit.com/`)  
+**Reference Snapshot Source:** Offline public archive (`2026-11-25`)  
 **Audit Date:** 26 November 2026  
 
 ---
@@ -22,15 +22,15 @@
 
 | Original Reference Name | Sarwajan VaidyaCare Service Name (Independent) | Category | Reference Price (INR) | Pricing Model | Source & Capture Date | Legal / Verification Flags |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Entry Home Nursing Base | **Home Nursing Visit (Base Assessment)** | Home Healthcare | `₹299` | Starting / Base | `immidit.com` (`2026-11-25`) | Verify Patna/Bihar base visit rate & travel radius |
-| ECG at Home (12-Lead) | **12-Lead Home ECG Monitoring** | Diagnostics | `₹399+` (`399`) | Starting price | `immidit.com` (`2026-11-25`) | Verify portable ECG device availability & cardiologist reporting fee |
-| Home Nebulisation | **Assisted Home Nebulisation** | Respiratory Care | `₹199+` (`199`) | Starting price | `immidit.com` (`2026-11-25`) | Verify whether medication ampoules require patient prescription |
-| Tetanus Shot | **Tetanus Toxoid (TT) Injection at Home** | Injections & Immunisation | `₹249+` (`249`) | Starting price | `immidit.com` (`2026-11-25`) | Requires valid prescription / standing order; confirm cold-chain SOP |
-| Vitamin B12 Injection | **Vitamin B12 Intramuscular Injection** | Injections & Immunisation | `₹249+` (`249`) | Starting price | `immidit.com` (`2026-11-25`) | Requires valid RMP prescription & sterile consumable kit |
-| Antibiotic Injection | **Prescribed Antibiotic Injection Administration** | Injections & Immunisation | `₹298+` (`298`) | Starting price | `immidit.com` (`2026-11-25`) | Strict prescription + allergy/AST check required before administration |
-| Wound Dressing | **Sterile Post-Op & Wound Dressing** | Wound Care | `₹498+` (`498`) | Starting price | `immidit.com` (`2026-11-25`) | Confirm simple vs. complex/surgical wound tiers |
-| At Home Consultation | **Nurse-Assisted Home & Tele-Doctor Consultation** | Doctor Consultation | `₹499` (`499`) | Fixed base | `immidit.com` (`2026-11-25`) | Must comply with Telemedicine Practice Guidelines, 2020 (NMC) |
-| Physiotherapy at Home | **Home Physiotherapy Session** | Physiotherapy & Mobility | `₹999+` (`999`) | Starting price | `immidit.com` (`2026-11-25`) | Verify qualified physiotherapist credentials & session duration |
+| Entry Home Nursing Base | **Home Nursing Visit (Base Assessment)** | Home Healthcare | `₹299` | Starting / Base | `Public Archive` (`2026-11-25`) | Verify Patna/Bihar base visit rate & travel radius |
+| ECG at Home (12-Lead) | **12-Lead Home ECG Monitoring** | Diagnostics | `₹399+` (`399`) | Starting price | `Public Archive` (`2026-11-25`) | Verify portable ECG device availability & cardiologist reporting fee |
+| Home Nebulisation | **Assisted Home Nebulisation** | Respiratory Care | `₹199+` (`199`) | Starting price | `Public Archive` (`2026-11-25`) | Verify whether medication ampoules require patient prescription |
+| Tetanus Shot | **Tetanus Toxoid (TT) Injection at Home** | Injections & Immunisation | `₹249+` (`249`) | Starting price | `Public Archive` (`2026-11-25`) | Requires valid prescription / standing order; confirm cold-chain SOP |
+| Vitamin B12 Injection | **Vitamin B12 Intramuscular Injection** | Injections & Immunisation | `₹249+` (`249`) | Starting price | `Public Archive` (`2026-11-25`) | Requires valid RMP prescription & sterile consumable kit |
+| Antibiotic Injection | **Prescribed Antibiotic Injection Administration** | Injections & Immunisation | `₹298+` (`298`) | Starting price | `Public Archive` (`2026-11-25`) | Strict prescription + allergy/AST check required before administration |
+| Wound Dressing | **Sterile Post-Op & Wound Dressing** | Wound Care | `₹498+` (`498`) | Starting price | `Public Archive` (`2026-11-25`) | Confirm simple vs. complex/surgical wound tiers |
+| At Home Consultation | **Nurse-Assisted Home & Tele-Doctor Consultation** | Doctor Consultation | `₹499` (`499`) | Fixed base | `Public Archive` (`2026-11-25`) | Must comply with Telemedicine Practice Guidelines, 2020 (NMC) |
+| Physiotherapy at Home | **Home Physiotherapy Session** | Physiotherapy & Mobility | `₹999+` (`999`) | Starting price | `Public Archive` (`2026-11-25`) | Verify qualified physiotherapist credentials & session duration |
 
 ---
 

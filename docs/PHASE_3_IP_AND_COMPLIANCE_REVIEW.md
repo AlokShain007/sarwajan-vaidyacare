@@ -8,12 +8,12 @@
 
 ---
 
-## 1. Material Removed / Excluded from Reference Snapshot (`immidit.com`)
+## 1. Material Removed / Excluded from Reference Snapshot
 
 The original offline HTML snapshot (`_reference_snapshot/`, excluded from Git and deployment via `.gitignore`) contained third-party material that has been **completely excluded** from the Sarwajan VaidyaCare codebase:
 
-1. **Company & Brand Identity:** Removed all occurrences of `immidit`, `Antarlaapika Private Limited`, `immidit.com`, `@immidit`, Gurugram office address, and Gurgaon/Delhi-NCR operational claims.
-2. **Contact Details:** Removed `+91 89290 89293`, `+91 89290 89262`, and `contact@immidit.com`.
+1. **Company & Brand Identity:** Removed all occurrences of third-party brand names, corporate entities, social handles, Gurugram office address, and Gurgaon/Delhi-NCR operational claims.
+2. **Contact Details:** Removed all third-party phone numbers and external support email addresses.
 3. **Testimonials & Reviews:** Removed all 6 patient reviews (`Priya Sharma`, `Rahul Mehta`, `Ananya Kapoor`, `Vikram Singh`, `Deepa Nair`, `Sanjay Gupta`) and `4.9★ (6+)` rating claims.
 4. **Images & Visual Media:** Excluded all 15 embedded `data:image/webp` photographs and references to `/hero-nurse.webp`, `/hero-scooter.webp`, `/hero-consult.webp`, `/hero-arrival.webp` because their copyright license could not be verified.
 5. **Source Code & Layout:** Built an original responsive desktop + mobile UI architecture from scratch using independent React/Next.js components, Healthcare Green / White / Teal palette, and original SVG illustrations/icons.
