@@ -31,6 +31,7 @@ export default async function HomeHealthcarePage() {
       complianceNotice="Listed baseline fees from ₹199–₹999 are marked Draft – Pending Verification (derived from public reference snapshots on 2026-11-25) and await Patna rate-card confirmation."
       services={services}
       packages={packages.filter((p) => p.moduleType === "HOME_HEALTHCARE")}
+      illustrationSrc="/images/real-home-nursing.jpg"
     />
   );
 }

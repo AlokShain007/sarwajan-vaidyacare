@@ -32,6 +32,7 @@ export default async function ElderlyCarePage() {
       isVaidya24
       services={services}
       packages={packages.filter((p) => p.moduleType === "ELDERLY_CARE")}
+      illustrationSrc="/images/real-home-nursing.jpg"
     />
   );
 }

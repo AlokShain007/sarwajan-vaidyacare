@@ -126,30 +126,31 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="bg-white rounded-3xl p-5 shadow-xl border border-white/30 text-brand-ink space-y-4">
-              <Image
-                src={assetPath("/images/hero-care.svg")}
-                alt="Sarwajan VaidyaCare Home Healthcare Illustration"
-                width={480}
-                height={320}
-                priority
-                className="w-full h-auto rounded-2xl"
-              />
+            <div className="bg-white rounded-3xl p-4 sm:p-5 shadow-xl border border-white/30 text-brand-ink space-y-4">
+              <div className="relative overflow-hidden rounded-2xl aspect-[16/10] bg-brand-surface">
+                <Image
+                  src={assetPath("/images/real-home-nursing.jpg")}
+                  alt="Certified nurse checking patient blood pressure at home in Bihar"
+                  fill
+                  priority
+                  className="object-cover"
+                />
+              </div>
               <div className="flex items-center justify-between gap-3 pt-1">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
                     24×7 Care Identity
                   </p>
                   <p className="text-sm font-bold text-brand-ink">
-                    Emergency Response & Elder Care
+                    Emergency Response · Elder Care · Bihar
                   </p>
                 </div>
                 <Image
-                  src={assetPath("/images/vaidya24-logo-horizontal.png")}
-                  alt="Vaidya 24"
-                  width={150}
-                  height={60}
-                  className="h-11 w-auto object-contain"
+                  src={assetPath("/images/vaidya24-logo-vertical.png")}
+                  alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
+                  width={120}
+                  height={140}
+                  className="h-16 w-auto object-contain shrink-0"
                 />
               </div>
             </div>
@@ -242,6 +243,70 @@ export default async function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {featuredServices.map((service) => (
             <ServiceCard key={service.id} service={service} />
+          ))}
+        </div>
+      </section>
+
+      {/* Real-World Care Visual Showcase */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-teal">
+              Care At Your Doorstep
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-1">
+              Real-World Clinical, Elder & Ayurvedic Care
+            </h2>
+          </div>
+          <Link href="/book" className="text-sm font-bold text-brand-green hover:underline">
+            Schedule a Visit →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[
+            {
+              href: "/home-healthcare",
+              img: "/images/real-home-nursing.jpg",
+              title: "Home Nursing & Senior Vitals",
+              caption:
+                "Respectful doorstep nursing support for BP checks, wound dressing, injections, and elderly monitoring.",
+            },
+            {
+              href: "/doctor-consultation",
+              img: "/images/real-doctor-consult.jpg",
+              title: "Doctor Tele-Consultation & Home Review",
+              caption:
+                "Connect with registered physicians remotely or with nurse-assisted home diagnostic capture.",
+            },
+            {
+              href: "/ayurvedic-wellness",
+              img: "/images/real-ayurveda.jpg",
+              title: "Traditional Ayurvedic & Prakriti Wellness",
+              caption:
+                "Preventive lifestyle guidance and restorative wellness routines led by qualified BAMS practitioners.",
+            },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="group bg-white rounded-2xl border border-brand-border overflow-hidden shadow-sm hover:shadow-md transition-all"
+            >
+              <div className="relative aspect-[16/10] bg-brand-surface overflow-hidden">
+                <Image
+                  src={assetPath(item.img)}
+                  alt={item.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-5 space-y-1.5">
+                <h3 className="text-base font-extrabold text-brand-ink group-hover:text-brand-green">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-brand-muted leading-relaxed">{item.caption}</p>
+              </div>
+            </Link>
           ))}
         </div>
       </section>

@@ -82,13 +82,21 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <Image
-              src={assetPath("/images/sarwajan-logo.svg")}
-              alt="Sarwajan VaidyaCare Health Private Limited"
-              width={215}
-              height={48}
+              src={assetPath("/images/vaidya24-logo-horizontal.png")}
+              alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
+              width={160}
+              height={64}
               priority
-              className="h-10 w-auto"
+              className="h-11 w-auto object-contain"
             />
+            <div className="hidden sm:flex flex-col leading-tight border-l border-brand-border pl-2.5">
+              <span className="text-sm font-extrabold text-brand-ink tracking-tight">
+                SARWAJAN VAIDYACARE
+              </span>
+              <span className="text-[10px] font-bold text-brand-teal tracking-wider uppercase">
+                Health Private Limited
+              </span>
+            </div>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-5 text-sm font-semibold text-brand-ink">

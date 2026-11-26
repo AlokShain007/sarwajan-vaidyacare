@@ -31,6 +31,7 @@ export default async function DoctorConsultationPage() {
       complianceNotice="Doctor consultation rates and practitioner schedules are pending final onboarding and compliance verification before public activation."
       services={services}
       packages={packages.filter((p) => p.moduleType === "DOCTOR_CONSULTATION")}
+      illustrationSrc="/images/real-doctor-consult.jpg"
     />
   );
 }

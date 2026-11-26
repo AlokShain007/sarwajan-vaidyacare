@@ -31,7 +31,7 @@ export default async function AyurvedicWellnessPage() {
       complianceNotice="This module is currently in pre-launch onboarding. BAMS practitioner credentials and final consultation tariffs are undergoing regulatory and licensing verification before full operational launch."
       services={services}
       packages={packages.filter((p) => p.moduleType === "AYURVEDIC_WELLNESS")}
-      illustrationSrc="/images/ayurveda-care.svg"
+      illustrationSrc="/images/real-ayurveda.jpg"
     />
   );
 }

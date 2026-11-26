@@ -68,28 +68,43 @@ export function ModuleLanding({
           </div>
         </div>
 
-        <div className="lg:col-span-5 flex flex-col items-center justify-center bg-brand-surface rounded-2xl border border-brand-border p-6">
-          {isVaidya24 ? (
-            <div className="text-center space-y-3">
+        <div className="lg:col-span-5 flex flex-col items-center justify-center bg-brand-surface rounded-2xl border border-brand-border p-4 sm:p-5 space-y-4">
+          {illustrationSrc && (
+            <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden">
+              <Image
+                src={assetPath(illustrationSrc)}
+                alt={title}
+                fill
+                className="object-cover"
+              />
+            </div>
+          )}
+          {isVaidya24 || !illustrationSrc ? (
+            <div className="text-center space-y-2">
               <Image
                 src={assetPath("/images/vaidya24-logo-vertical.png")}
-                alt="Vaidya 24 — Emergency Response | Elder Care | Bihar"
-                width={260}
-                height={300}
-                className="mx-auto h-52 w-auto object-contain"
+                alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
+                width={220}
+                height={260}
+                className="mx-auto h-40 w-auto object-contain"
               />
               <p className="text-xs font-semibold text-brand-muted">
                 Dedicated 24×7 service line under SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED
               </p>
             </div>
           ) : (
-            <Image
-              src={assetPath(illustrationSrc || "/images/hero-care.svg")}
-              alt={title}
-              width={420}
-              height={280}
-              className="w-full h-auto max-w-sm"
-            />
+            <div className="flex items-center justify-between w-full pt-1 border-t border-brand-border/70">
+              <span className="text-xs font-bold text-brand-muted">
+                SARWAJAN VAIDYACARE HEALTH PVT. LTD.
+              </span>
+              <Image
+                src={assetPath("/images/vaidya24-logo-horizontal.png")}
+                alt="वैद्य 24"
+                width={110}
+                height={44}
+                className="h-8 w-auto object-contain"
+              />
+            </div>
           )}
         </div>
       </section>
