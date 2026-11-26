@@ -11,57 +11,108 @@
   --brand-teal: 13 148 136;
   --brand-teal-light: 204 251 241;
   --brand-surface: 247 250 249;
+  --brand-card: 255 255 255;
   --brand-ink: 19 42 35;
   --brand-muted: 82 104 97;
   --brand-border: 216 231 225;
 }
 
 [data-theme="vaidya-classic"] {
+  color-scheme: light;
   --brand-green: 29 94 150;
   --brand-green-dark: 19 63 104;
   --brand-green-light: 232 242 251;
   --brand-teal: 46 139 87;
   --brand-teal-light: 220 245 231;
   --brand-surface: 246 249 252;
+  --brand-card: 255 255 255;
   --brand-ink: 18 38 58;
   --brand-muted: 78 99 120;
   --brand-border: 214 227 240;
 }
 
 [data-theme="teal-amber"] {
+  color-scheme: light;
   --brand-green: 14 116 144;
   --brand-green-dark: 11 79 99;
   --brand-green-light: 224 242 254;
   --brand-teal: 217 119 6;
   --brand-teal-light: 254 243 199;
   --brand-surface: 247 250 252;
+  --brand-card: 255 255 255;
   --brand-ink: 15 41 54;
   --brand-muted: 75 101 115;
   --brand-border: 213 229 237;
 }
 
 [data-theme="sage-herb"] {
+  color-scheme: light;
   --brand-green: 47 107 72;
   --brand-green-dark: 30 70 48;
   --brand-green-light: 237 245 238;
   --brand-teal: 180 83 9;
   --brand-teal-light: 254 240 218;
   --brand-surface: 249 250 247;
+  --brand-card: 255 255 255;
   --brand-ink: 31 46 35;
   --brand-muted: 92 107 95;
   --brand-border: 222 230 221;
 }
 
 [data-theme="clinical-blue"] {
+  color-scheme: light;
   --brand-green: 3 105 161;
   --brand-green-dark: 12 74 110;
   --brand-green-light: 224 242 254;
   --brand-teal: 13 148 136;
   --brand-teal-light: 204 251 241;
   --brand-surface: 245 249 252;
+  --brand-card: 255 255 255;
   --brand-ink: 15 39 58;
   --brand-muted: 74 99 120;
   --brand-border: 212 228 242;
+}
+
+[data-theme="dark-emerald"] {
+  color-scheme: dark;
+  --brand-green: 5 150 105;
+  --brand-green-dark: 6 78 59;
+  --brand-green-light: 16 56 44;
+  --brand-teal: 45 212 191;
+  --brand-teal-light: 15 62 58;
+  --brand-surface: 10 20 18;
+  --brand-card: 17 32 28;
+  --brand-ink: 236 245 242;
+  --brand-muted: 154 181 173;
+  --brand-border: 34 62 54;
+}
+
+[data-theme="dark-vaidya"] {
+  color-scheme: dark;
+  --brand-green: 29 94 150;
+  --brand-green-dark: 15 36 72;
+  --brand-green-light: 23 48 84;
+  --brand-teal: 52 211 153;
+  --brand-teal-light: 16 60 52;
+  --brand-surface: 11 18 32;
+  --brand-card: 19 30 51;
+  --brand-ink: 241 245 249;
+  --brand-muted: 148 168 194;
+  --brand-border: 40 58 92;
+}
+
+[data-theme="dark-slate"] {
+  color-scheme: dark;
+  --brand-green: 14 116 144;
+  --brand-green-dark: 17 24 39;
+  --brand-green-light: 22 52 70;
+  --brand-teal: 245 158 11;
+  --brand-teal-light: 69 44 15;
+  --brand-surface: 15 23 42;
+  --brand-card: 30 41 59;
+  --brand-ink: 241 245 249;
+  --brand-muted: 161 176 196;
+  --brand-border: 51 65 85;
 }
 
 html {
@@ -74,6 +125,86 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Dark theme surface & alert adaptation */
+html[data-theme^="dark-"] .bg-white {
+  background-color: rgb(var(--brand-card));
+}
+
+html[data-theme^="dark-"] .bg-white\/95 {
+  background-color: rgb(var(--brand-card) / 0.95);
+}
+
+html[data-theme^="dark-"] .logo-surface {
+  background-color: #ffffff !important;
+}
+
+html[data-theme^="dark-"] .hero-cta-white {
+  background-color: #ffffff !important;
+  color: #0a4d38 !important;
+}
+
+html[data-theme^="dark-"] .bg-amber-50 {
+  background-color: rgba(120, 53, 15, 0.35);
+}
+html[data-theme^="dark-"] .border-amber-200 {
+  border-color: rgba(217, 119, 6, 0.45);
+}
+html[data-theme^="dark-"] .text-amber-950,
+html[data-theme^="dark-"] .text-amber-900,
+html[data-theme^="dark-"] .text-amber-800,
+html[data-theme^="dark-"] .text-amber-700 {
+  color: #fde68a;
+}
+
+html[data-theme^="dark-"] .bg-emerald-50 {
+  background-color: rgba(6, 78, 59, 0.45);
+}
+html[data-theme^="dark-"] .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+html[data-theme^="dark-"] .text-emerald-900,
+html[data-theme^="dark-"] .text-emerald-800,
+html[data-theme^="dark-"] .text-emerald-700 {
+  color: #a7f3d0;
+}
+
+html[data-theme^="dark-"] .bg-blue-50 {
+  background-color: rgba(30, 58, 138, 0.4);
+}
+html[data-theme^="dark-"] .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.45);
+}
+html[data-theme^="dark-"] .text-blue-950,
+html[data-theme^="dark-"] .text-blue-700,
+html[data-theme^="dark-"] .text-vaidya-blue {
+  color: #93c5fd;
+}
+
+html[data-theme^="dark-"] .bg-red-50 {
+  background-color: rgba(127, 29, 29, 0.42);
+}
+html[data-theme^="dark-"] .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.45);
+}
+html[data-theme^="dark-"] .text-red-900,
+html[data-theme^="dark-"] .text-red-800,
+html[data-theme^="dark-"] .text-red-700 {
+  color: #fecaca;
+}
+
+html[data-theme^="dark-"] .bg-slate-50,
+html[data-theme^="dark-"] .bg-slate-100 {
+  background-color: rgba(30, 41, 59, 0.75);
+}
+html[data-theme^="dark-"] .border-slate-200,
+html[data-theme^="dark-"] .border-slate-300 {
+  border-color: rgba(71, 85, 105, 0.65);
+}
+html[data-theme^="dark-"] .text-slate-900,
+html[data-theme^="dark-"] .text-slate-700 {
+  color: #e2e8f0;
 }
 
 @layer utilities {

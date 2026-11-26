@@ -78,13 +78,15 @@ export default function LoginPage() {
     <div className="max-w-lg mx-auto px-4 sm:px-6 py-12">
       <div className="bg-white rounded-3xl border border-brand-border p-6 sm:p-8 shadow-sm space-y-6">
         <div className="text-center space-y-2">
-          <Image
-            src={assetPath("/images/vaidya24-logo-horizontal.png")}
-            alt="वैद्य 24 — Sarwajan VaidyaCare"
-            width={160}
-            height={64}
-            className="mx-auto h-12 w-auto object-contain"
-          />
+          <div className="logo-surface inline-block rounded-xl px-3 py-1.5">
+            <Image
+              src={assetPath("/images/vaidya24-logo-horizontal.png")}
+              alt="वैद्य 24 — Sarwajan VaidyaCare"
+              width={160}
+              height={64}
+              className="mx-auto h-12 w-auto object-contain"
+            />
+          </div>
           <p className="text-xs font-bold uppercase tracking-widest text-brand-teal">
             Sarwajan VaidyaCare Portal
           </p>

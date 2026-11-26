@@ -81,13 +81,15 @@ export function ModuleLanding({
           )}
           {isVaidya24 || !illustrationSrc ? (
             <div className="text-center space-y-2">
-              <Image
-                src={assetPath("/images/vaidya24-logo-vertical.png")}
-                alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
-                width={220}
-                height={260}
-                className="mx-auto h-40 w-auto object-contain"
-              />
+              <div className="logo-surface inline-block rounded-2xl p-3">
+                <Image
+                  src={assetPath("/images/vaidya24-logo-vertical.png")}
+                  alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
+                  width={220}
+                  height={260}
+                  className="mx-auto h-40 w-auto object-contain"
+                />
+              </div>
               <p className="text-xs font-semibold text-brand-muted">
                 Dedicated 24×7 service line under SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED
               </p>
@@ -97,13 +99,15 @@ export function ModuleLanding({
               <span className="text-xs font-bold text-brand-muted">
                 SARWAJAN VAIDYACARE HEALTH PVT. LTD.
               </span>
-              <Image
-                src={assetPath("/images/vaidya24-logo-horizontal.png")}
-                alt="वैद्य 24"
-                width={110}
-                height={44}
-                className="h-8 w-auto object-contain"
-              />
+              <div className="logo-surface rounded-lg px-2 py-1">
+                <Image
+                  src={assetPath("/images/vaidya24-logo-horizontal.png")}
+                  alt="वैद्य 24"
+                  width={110}
+                  height={44}
+                  className="h-8 w-auto object-contain"
+                />
+              </div>
             </div>
           )}
         </div>

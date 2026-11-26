@@ -30,7 +30,7 @@ export function ServiceCard({
             className="object-cover"
           />
           {service.category.isVaidya24Branded && (
-            <div className="absolute top-2.5 right-2.5 bg-white/95 rounded-lg px-2 py-1 shadow-sm">
+            <div className="logo-surface absolute top-2.5 right-2.5 bg-white/95 rounded-lg px-2 py-1 shadow-sm">
               <Image
                 src={assetPath("/images/vaidya24-logo-horizontal.png")}
                 alt="Vaidya 24"

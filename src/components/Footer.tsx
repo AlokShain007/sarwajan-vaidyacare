@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="bg-brand-ink text-white mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div className="space-y-3">
-          <div className="bg-white rounded-xl p-2.5 inline-block">
+          <div className="logo-surface bg-white rounded-xl p-2.5 inline-block">
             <Image
               src={assetPath("/images/vaidya24-logo-horizontal.png")}
               alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
@@ -110,7 +110,7 @@ export function Footer() {
         </div>
 
         <div className="space-y-4">
-          <div className="bg-white rounded-xl p-3 inline-block">
+          <div className="logo-surface bg-white rounded-xl p-3 inline-block">
             <Image
               src={assetPath("/images/vaidya24-logo-horizontal.png")}
               alt="Vaidya 24 — Emergency Response | Elder Care | Bihar"

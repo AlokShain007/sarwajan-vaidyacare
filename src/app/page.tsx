@@ -95,7 +95,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/book"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-brand-green-dark font-extrabold text-sm hover:bg-emerald-50 transition-colors shadow-md"
+                className="hero-cta-white inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-brand-green-dark font-extrabold text-sm hover:bg-emerald-50 transition-colors shadow-md"
               >
                 <CalendarPlus className="w-4 h-4" />
                 Book a Service
@@ -145,13 +145,15 @@ export default async function HomePage() {
                     Emergency Response · Elder Care · Bihar
                   </p>
                 </div>
-                <Image
-                  src={assetPath("/images/vaidya24-logo-vertical.png")}
-                  alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
-                  width={120}
-                  height={140}
-                  className="h-16 w-auto object-contain shrink-0"
-                />
+                <div className="logo-surface rounded-xl p-1.5 shrink-0">
+                  <Image
+                    src={assetPath("/images/vaidya24-logo-vertical.png")}
+                    alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
+                    width={120}
+                    height={140}
+                    className="h-14 w-auto object-contain shrink-0"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -314,7 +316,7 @@ export default async function HomePage() {
       {/* Vaidya 24 Dedicated Identity Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="bg-white rounded-3xl border border-brand-border p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-4 flex justify-center bg-brand-surface rounded-2xl p-6 border border-brand-border">
+          <div className="lg:col-span-4 flex justify-center logo-surface rounded-2xl p-6 border border-brand-border">
             <Image
               src={assetPath("/images/vaidya24-logo-vertical.png")}
               alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"

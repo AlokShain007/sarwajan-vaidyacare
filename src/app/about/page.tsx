@@ -87,13 +87,15 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="md:col-span-4 flex justify-center">
-          <Image
-            src={assetPath("/images/vaidya24-logo-horizontal.png")}
-            alt="Vaidya 24 Identity"
-            width={240}
-            height={100}
-            className="h-24 w-auto object-contain"
-          />
+          <div className="logo-surface rounded-2xl p-4">
+            <Image
+              src={assetPath("/images/vaidya24-logo-horizontal.png")}
+              alt="Vaidya 24 Identity"
+              width={240}
+              height={100}
+              className="h-24 w-auto object-contain"
+            />
+          </div>
         </div>
       </section>
     </div>
