@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { COMPANY_INFO } from "@/lib/company";
 import { listServices } from "@/lib/store";
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",

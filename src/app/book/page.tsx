@@ -18,12 +18,7 @@ export const metadata: Metadata = {
     "Schedule home healthcare, doctor tele-consultation, Ayurvedic review, or Vaidya 24 elderly care in Patna, Bihar.",
 };
 
-export default async function BookPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string; package?: string }>;
-}) {
-  const params = await searchParams;
+export default async function BookPage() {
   const [categories, services, packages, session] = await Promise.all([
     listCategories(),
     listServices(),
@@ -51,8 +46,6 @@ export default async function BookPage({
         categories={categories}
         services={services}
         packages={packages}
-        initialServiceSlug={params.service}
-        initialPackageSlug={params.package}
         razorpayEnabled={razorpay.enabled}
         userDefaults={
           user

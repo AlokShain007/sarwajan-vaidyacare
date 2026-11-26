@@ -67,6 +67,7 @@ export function verifySessionToken(token: string | undefined): SessionPayload | 
 }
 
 export async function getCurrentSession(): Promise<SessionPayload | null> {
+  if (process.env.GITHUB_PAGES === "true") return null;
   const cookieStore = await cookies();
   const raw = cookieStore.get(SESSION_COOKIE)?.value;
   return verifySessionToken(raw);

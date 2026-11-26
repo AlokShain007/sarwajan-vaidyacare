@@ -15,6 +15,7 @@ import {
   User,
   X,
 } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 
 interface SessionUser {
   id: string;
@@ -38,6 +39,7 @@ export function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
+    if (process.env.NEXT_PUBLIC_VIEW_ONLY === "true") return;
     let active = true;
     fetch("/api/auth/me")
       .then((r) => (r.ok ? r.json() : null))
@@ -69,11 +71,18 @@ export function Navbar() {
         </div>
       </div>
 
+      {process.env.NEXT_PUBLIC_VIEW_ONLY === "true" && (
+        <div className="bg-amber-100 border-b border-amber-300 text-amber-950 text-xs py-1.5 px-4 text-center font-semibold">
+          Static View-Only Preview (GitHub Pages) — Interactive booking submissions, login, and
+          admin database updates require Vercel + PostgreSQL deployment.
+        </div>
+      )}
+
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <Image
-              src="/images/sarwajan-logo.svg"
+              src={assetPath("/images/sarwajan-logo.svg")}
               alt="Sarwajan VaidyaCare Health Private Limited"
               width={215}
               height={48}

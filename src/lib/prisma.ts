@@ -5,11 +5,13 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 export function isPostgresConfigured(): boolean {
+  if (process.env.GITHUB_PAGES === "true") return false;
   const url = process.env.DATABASE_URL || "";
   return Boolean(
     url &&
       (url.startsWith("postgres://") || url.startsWith("postgresql://")) &&
-      !url.includes("USER:PASSWORD@HOST")
+      !url.includes("USER:PASSWORD@HOST") &&
+      !url.includes("build:build@localhost")
   );
 }
 

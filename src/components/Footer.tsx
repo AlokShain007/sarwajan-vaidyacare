@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { COMPANY_INFO } from "@/lib/company";
+import { assetPath } from "@/lib/assets";
 
 export function Footer() {
   return (
@@ -102,7 +103,7 @@ export function Footer() {
         <div className="space-y-4">
           <div className="bg-white rounded-xl p-3 inline-block">
             <Image
-              src="/images/vaidya24-logo-horizontal.png"
+              src={assetPath("/images/vaidya24-logo-horizontal.png")}
               alt="Vaidya 24 — Emergency Response | Elder Care | Bihar"
               width={210}
               height={84}

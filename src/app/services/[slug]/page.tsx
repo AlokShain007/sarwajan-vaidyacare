@@ -3,10 +3,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, FileCheck2, Info, ShieldCheck } from "lucide-react";
-import { getServiceBySlug } from "@/lib/store";
+import { getServiceBySlug, listServices } from "@/lib/store";
 import { VERIFICATION_LABELS } from "@/lib/company";
 
 export const dynamic = "force-dynamic";
+
+export async function generateStaticParams() {
+  const services = await listServices();
+  return services.map((s) => ({ slug: s.slug }));
+}
 
 export async function generateMetadata({
   params,

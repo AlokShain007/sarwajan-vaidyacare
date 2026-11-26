@@ -15,6 +15,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/company";
+import { assetPath } from "@/lib/assets";
 import { listCategories, listContentBlocks, listServices } from "@/lib/store";
 import { ServiceCard } from "@/components/ServiceCard";
 
@@ -127,7 +128,7 @@ export default async function HomePage() {
           <div className="lg:col-span-5">
             <div className="bg-white rounded-3xl p-5 shadow-xl border border-white/30 text-brand-ink space-y-4">
               <Image
-                src="/images/hero-care.svg"
+                src={assetPath("/images/hero-care.svg")}
                 alt="Sarwajan VaidyaCare Home Healthcare Illustration"
                 width={480}
                 height={320}
@@ -144,7 +145,7 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <Image
-                  src="/images/vaidya24-logo-horizontal.png"
+                  src={assetPath("/images/vaidya24-logo-horizontal.png")}
                   alt="Vaidya 24"
                   width={150}
                   height={60}
@@ -250,7 +251,7 @@ export default async function HomePage() {
         <div className="bg-white rounded-3xl border border-brand-border p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-4 flex justify-center bg-brand-surface rounded-2xl p-6 border border-brand-border">
             <Image
-              src="/images/vaidya24-logo-vertical.png"
+              src={assetPath("/images/vaidya24-logo-vertical.png")}
               alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
               width={260}
               height={300}

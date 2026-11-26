@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Building2, MapPin, ShieldCheck, Users } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/company";
+import { assetPath } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "About Sarwajan VaidyaCare",
@@ -87,7 +88,7 @@ export default function AboutPage() {
         </div>
         <div className="md:col-span-4 flex justify-center">
           <Image
-            src="/images/vaidya24-logo-horizontal.png"
+            src={assetPath("/images/vaidya24-logo-horizontal.png")}
             alt="Vaidya 24 Identity"
             width={240}
             height={100}

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, CreditCard, Lock, ShieldCheck, Tag } from "lucide-react";
 import type { SeedCategory, SeedPackage, SeedService } from "@/lib/seed-data";
@@ -60,6 +60,26 @@ export function BookingWizardClient({
   const [selectedPackageId, setSelectedPackageId] = useState<string>(
     matchedPkg?.id || packages[0]?.id || ""
   );
+
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const svcSlug = sp.get("service");
+    const pkgSlug = sp.get("package");
+    if (pkgSlug) {
+      const p = packages.find((item) => item.slug === pkgSlug);
+      if (p) {
+        setBookingMode("PACKAGE");
+        setSelectedPackageId(p.id);
+      }
+    } else if (svcSlug) {
+      const s = services.find((item) => item.slug === svcSlug);
+      if (s) {
+        setBookingMode("SERVICE");
+        setSelectedCategoryId(s.categoryId);
+        setSelectedServiceId(s.id);
+      }
+    }
+  }, [packages, services]);
 
   const [serviceLocationType, setServiceLocationType] = useState<
     "HOME_VISIT" | "TELE_CONSULT" | "EMERGENCY_COORDINATION"

@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowRight, CheckCircle2 } from "lucide-react";
 import type { SeedCategory, SeedPackage, SeedService } from "@/lib/seed-data";
 import { ServiceCard } from "./ServiceCard";
 import { VERIFICATION_LABELS } from "@/lib/company";
+import { assetPath } from "@/lib/assets";
 
 interface ModuleLandingProps {
   badgeText: string;
@@ -71,7 +72,7 @@ export function ModuleLanding({
           {isVaidya24 ? (
             <div className="text-center space-y-3">
               <Image
-                src="/images/vaidya24-logo-vertical.png"
+                src={assetPath("/images/vaidya24-logo-vertical.png")}
                 alt="Vaidya 24 — Emergency Response | Elder Care | Bihar"
                 width={260}
                 height={300}
@@ -83,7 +84,7 @@ export function ModuleLanding({
             </div>
           ) : (
             <Image
-              src={illustrationSrc || "/images/hero-care.svg"}
+              src={assetPath(illustrationSrc || "/images/hero-care.svg")}
               alt={title}
               width={420}
               height={280}

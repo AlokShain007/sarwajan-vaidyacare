@@ -1,4 +1,7 @@
 import type { MetadataRoute } from "next";
+import { assetPath } from "@/lib/assets";
+
+export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -6,13 +9,13 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "VaidyaCare",
     description:
       "Home healthcare, doctor consultation, Ayurvedic wellness, and Vaidya 24 elderly & emergency coordination in Bihar.",
-    start_url: "/",
+    start_url: process.env.NEXT_PUBLIC_BASE_PATH ? `${process.env.NEXT_PUBLIC_BASE_PATH}/` : "/",
     display: "standalone",
     background_color: "#F7FAF9",
     theme_color: "#0F6B4E",
     icons: [
       {
-        src: "/icon.svg",
+        src: assetPath("/icon.svg"),
         sizes: "any",
         type: "image/svg+xml",
       },

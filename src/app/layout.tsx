@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { COMPANY_INFO } from "@/lib/company";
+import { assetPath } from "@/lib/assets";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     "home nursing Patna",
   ],
   icons: {
-    icon: "/icon.svg",
+    icon: assetPath("/icon.svg"),
   },
   openGraph: {
     type: "website",

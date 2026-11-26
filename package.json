@@ -5,7 +5,7 @@
   "description": "Independent home healthcare, tele-consultation, Ayurvedic wellness, and Vaidya 24 elderly & emergency coordination platform for SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED.",
   "scripts": {
     "dev": "next dev",
-    "build": "DATABASE_URL=${DATABASE_URL:-postgresql://build:build@localhost:5432/build} prisma generate && next build",
+    "build": "(DATABASE_URL=${DATABASE_URL:-postgresql://build:build@localhost:5432/build} prisma generate) && next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
