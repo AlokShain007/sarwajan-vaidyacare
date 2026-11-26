@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { assetPath } from "@/lib/assets";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 
 interface SessionUser {
   id: string;
@@ -117,6 +118,7 @@ export function Navbar() {
           </nav>
 
           <div className="hidden md:flex items-center gap-2.5">
+            <ThemeSwitcher />
             <Link
               href="/bookings"
               className="px-3 py-2 text-sm font-semibold text-brand-ink hover:text-brand-green rounded-lg"
@@ -148,14 +150,19 @@ export function Navbar() {
             </Link>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setDrawerOpen((v) => !v)}
-            aria-label="Toggle navigation menu"
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-brand-border text-brand-ink"
-          >
-            {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="flex lg:hidden items-center gap-2">
+            <div className="md:hidden">
+              <ThemeSwitcher compact />
+            </div>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen((v) => !v)}
+              aria-label="Toggle navigation menu"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-brand-border text-brand-ink"
+            >
+              {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {drawerOpen && (

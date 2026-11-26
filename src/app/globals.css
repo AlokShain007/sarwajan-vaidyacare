@@ -2,8 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+[data-theme="emerald-teal"] {
   color-scheme: light;
+  --brand-green: 15 107 78;
+  --brand-green-dark: 10 77 56;
+  --brand-green-light: 232 245 240;
+  --brand-teal: 13 148 136;
+  --brand-teal-light: 204 251 241;
+  --brand-surface: 247 250 249;
+  --brand-ink: 19 42 35;
+  --brand-muted: 82 104 97;
+  --brand-border: 216 231 225;
+}
+
+[data-theme="vaidya-classic"] {
+  --brand-green: 29 94 150;
+  --brand-green-dark: 19 63 104;
+  --brand-green-light: 232 242 251;
+  --brand-teal: 46 139 87;
+  --brand-teal-light: 220 245 231;
+  --brand-surface: 246 249 252;
+  --brand-ink: 18 38 58;
+  --brand-muted: 78 99 120;
+  --brand-border: 214 227 240;
+}
+
+[data-theme="teal-amber"] {
+  --brand-green: 14 116 144;
+  --brand-green-dark: 11 79 99;
+  --brand-green-light: 224 242 254;
+  --brand-teal: 217 119 6;
+  --brand-teal-light: 254 243 199;
+  --brand-surface: 247 250 252;
+  --brand-ink: 15 41 54;
+  --brand-muted: 75 101 115;
+  --brand-border: 213 229 237;
+}
+
+[data-theme="sage-herb"] {
+  --brand-green: 47 107 72;
+  --brand-green-dark: 30 70 48;
+  --brand-green-light: 237 245 238;
+  --brand-teal: 180 83 9;
+  --brand-teal-light: 254 240 218;
+  --brand-surface: 249 250 247;
+  --brand-ink: 31 46 35;
+  --brand-muted: 92 107 95;
+  --brand-border: 222 230 221;
+}
+
+[data-theme="clinical-blue"] {
+  --brand-green: 3 105 161;
+  --brand-green-dark: 12 74 110;
+  --brand-green-light: 224 242 254;
+  --brand-teal: 13 148 136;
+  --brand-teal-light: 204 251 241;
+  --brand-surface: 245 249 252;
+  --brand-ink: 15 39 58;
+  --brand-muted: 74 99 120;
+  --brand-border: 212 228 242;
 }
 
 html {
@@ -11,10 +69,11 @@ html {
 }
 
 body {
-  background-color: #f7faf9;
-  color: #132a23;
+  background-color: rgb(var(--brand-surface));
+  color: rgb(var(--brand-ink));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 @layer utilities {
@@ -22,4 +81,3 @@ body {
     padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
 }
-

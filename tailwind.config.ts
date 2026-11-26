@@ -10,15 +10,15 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          green: "#0F6B4E",
-          "green-dark": "#0A4D38",
-          "green-light": "#E8F5F0",
-          teal: "#0D9488",
-          "teal-light": "#CCFBF1",
-          surface: "#F7FAF9",
-          ink: "#132A23",
-          muted: "#526861",
-          border: "#D8E7E1",
+          green: "rgb(var(--brand-green) / <alpha-value>)",
+          "green-dark": "rgb(var(--brand-green-dark) / <alpha-value>)",
+          "green-light": "rgb(var(--brand-green-light) / <alpha-value>)",
+          teal: "rgb(var(--brand-teal) / <alpha-value>)",
+          "teal-light": "rgb(var(--brand-teal-light) / <alpha-value>)",
+          surface: "rgb(var(--brand-surface) / <alpha-value>)",
+          ink: "rgb(var(--brand-ink) / <alpha-value>)",
+          muted: "rgb(var(--brand-muted) / <alpha-value>)",
+          border: "rgb(var(--brand-border) / <alpha-value>)",
         },
         vaidya: {
           green: "#2E8B57",
@@ -36,4 +36,3 @@ const config: Config = {
 };
 
 export default config;
-
