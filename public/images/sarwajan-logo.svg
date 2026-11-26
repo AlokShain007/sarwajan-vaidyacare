@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <rect x="2" y="4" width="56" height="56" rx="14" fill="#0F6B4E"/>
+  <path d="M30 15C30 15 21 22 21 32C21 36.9706 25.0294 41 30 41C34.9706 41 39 36.9706 39 32C39 22 30 15 30 15Z" fill="#0D9488" fill-opacity="0.4" stroke="#CCFBF1" stroke-width="2"/>
+  <rect x="27.75" y="23.5" width="4.5" height="14" rx="2.25" fill="#FFFFFF"/>
+  <rect x="23" y="28.25" width="14" height="4.5" rx="2.25" fill="#FFFFFF"/>
+  <path d="M16 47.5C22 50 38 50 44 47.5" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round"/>
+  <text x="72" y="29" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#132A23" letter-spacing="-0.3">SARWAJAN VAIDYACARE</text>
+  <text x="72" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#0D9488" letter-spacing="1.2">HEALTH PRIVATE LIMITED</text>
+</svg>
+

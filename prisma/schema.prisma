@@ -1,0 +1,221 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  STAFF
+  ADMIN
+}
+
+enum CareModuleType {
+  HOME_HEALTHCARE
+  DOCTOR_CONSULTATION
+  AYURVEDIC_WELLNESS
+  ELDERLY_CARE
+  EMERGENCY_ASSISTANCE
+}
+
+enum VerificationStatus {
+  VERIFIED
+  DRAFT_PENDING_VERIFICATION
+  REQUIRES_LICENSING_CHECK
+}
+
+enum DiscountType {
+  PERCENT
+  FLAT
+}
+
+enum BookingStatus {
+  PENDING_REVIEW
+  CONFIRMED
+  ASSIGNED
+  EN_ROUTE
+  COMPLETED
+  RESCHEDULE_REQUESTED
+  CANCELLATION_REQUESTED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAY_ON_VISIT
+  GATEWAY_DISABLED
+  PAID
+  REFUND_PENDING
+  REFUNDED
+}
+
+enum PaymentMethod {
+  RAZORPAY
+  UPI_ON_VISIT
+  CASH_ON_VISIT
+  PENDING
+}
+
+enum ServiceLocationType {
+  HOME_VISIT
+  TELE_CONSULT
+  EMERGENCY_COORDINATION
+}
+
+model User {
+  id           String            @id @default(cuid())
+  name         String
+  email        String            @unique
+  phone        String            @unique
+  passwordHash String
+  role         UserRole          @default(CUSTOMER)
+  city         String            @default("Patna")
+  address      String?
+  pincode      String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  bookings     Booking[]
+  notifications NotificationLog[]
+}
+
+model ServiceCategory {
+  id                String         @id @default(cuid())
+  slug              String         @unique
+  name              String
+  tagline           String
+  description       String
+  moduleType        CareModuleType
+  iconName          String         @default("Stethoscope")
+  isVaidya24Branded Boolean        @default(false)
+  displayOrder      Int            @default(0)
+  isActive          Boolean        @default(true)
+  services          Service[]
+}
+
+model Service {
+  id                   String             @id @default(cuid())
+  slug                 String             @unique
+  name                 String
+  categoryId           String
+  category             ServiceCategory    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  shortDescription     String
+  fullDescription      String
+  preparationNotes     String?
+  durationMinutes      Int                @default(30)
+  basePriceInr         Int?
+  pricingLabel         String             @default("Pending Rate Verification")
+  pricingSource        String             @default("Sarwajan VaidyaCare Draft")
+  sourceCapturedAt     String             @default("2026-11-26")
+  verificationStatus   VerificationStatus @default(DRAFT_PENDING_VERIFICATION)
+  requiresPrescription Boolean            @default(false)
+  isPublished          Boolean            @default(true)
+  isFeatured           Boolean            @default(false)
+  displayOrder         Int                @default(0)
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  bookings             Booking[]
+}
+
+model CarePackage {
+  id                 String             @id @default(cuid())
+  slug               String             @unique
+  name               String
+  tagline            String
+  description        String
+  moduleType         CareModuleType
+  sessionsCount      Int                @default(1)
+  validityDays       Int                @default(30)
+  priceInr           Int?
+  discountPercent    Int                @default(0)
+  verificationStatus VerificationStatus @default(DRAFT_PENDING_VERIFICATION)
+  isSubscription     Boolean            @default(false)
+  billingCycle       String?
+  isVaidya24Branded  Boolean            @default(false)
+  isPublished        Boolean            @default(true)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  bookings           Booking[]
+}
+
+model DiscountCode {
+  id             String       @id @default(cuid())
+  code           String       @unique
+  description    String
+  discountType   DiscountType @default(PERCENT)
+  value          Int
+  minOrderInr    Int          @default(0)
+  maxDiscountInr Int?
+  isActive       Boolean      @default(true)
+  validUntil     DateTime?
+  usageCount     Int          @default(0)
+  createdAt      DateTime     @default(now())
+}
+
+model Booking {
+  id                      String              @id @default(cuid())
+  bookingCode             String              @unique
+  userId                  String?
+  user                    User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+  serviceId               String?
+  service                 Service?            @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  packageId               String?
+  carePackage             CarePackage?        @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  serviceNameSnapshot     String
+  categoryNameSnapshot    String
+  patientName             String
+  patientAge              Int?
+  patientGender           String?
+  contactPhone            String
+  contactEmail            String?
+  serviceLocationType     ServiceLocationType @default(HOME_VISIT)
+  addressLine             String?
+  landmark                String?
+  city                    String              @default("Patna")
+  pincode                 String?
+  appointmentDate         String
+  appointmentTime         String
+  notes                   String?
+  prescriptionFileName    String?
+  consentAccepted         Boolean             @default(false)
+  quotedAmountInr         Int?
+  discountCode            String?
+  discountAmountInr       Int                 @default(0)
+  finalAmountInr          Int?
+  bookingStatus           BookingStatus       @default(PENDING_REVIEW)
+  paymentStatus           PaymentStatus       @default(GATEWAY_DISABLED)
+  paymentMethod           PaymentMethod       @default(PENDING)
+  razorpayOrderId         String?
+  razorpayPaymentId       String?
+  cancellationReason      String?
+  rescheduleRequestedDate String?
+  rescheduleRequestedTime String?
+  adminNotes              String?
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+  notifications           NotificationLog[]
+}
+
+model NotificationLog {
+  id        String   @id @default(cuid())
+  bookingId String?
+  booking   Booking? @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel   String   @default("IN_APP")
+  recipient String
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model SiteContentBlock {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  title     String
+  content   String
+  updatedAt DateTime @updatedAt
+}

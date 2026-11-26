@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+dist/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Local fallback storage (never commit patient/booking dev records)
+data/
+
+# Archived reference snapshot (must never be committed or deployed)
+_reference_snapshot/
+
+# OS / IDE / TypeScript incremental
+.DS_Store
+*.log
+npm-debug.log*
+tsconfig.tsbuildinfo
+next-env.d.ts
+
