@@ -57,9 +57,29 @@ export default async function ContactPage() {
             </a>
           </p>
           <p className="text-sm text-brand-muted flex items-center gap-1.5">
-            <Phone className="w-4 h-4 text-brand-teal" />
-            <span>Helpline: {COMPANY_INFO.supportPhone}</span>
+            <Phone className="w-4 h-4 text-brand-teal shrink-0" />
+            <span>
+              Mobile:{" "}
+              <a
+                href={`tel:${COMPANY_INFO.supportPhoneTel}`}
+                className="font-bold text-brand-green underline"
+              >
+                {COMPANY_INFO.supportPhone}
+              </a>
+            </span>
           </p>
+          {COMPANY_INFO.supportWhatsapp && (
+            <div>
+              <a
+                href={`https://wa.me/${COMPANY_INFO.supportWhatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-green text-white text-xs font-bold hover:bg-brand-green-dark transition-colors"
+              >
+                Chat on WhatsApp ({COMPANY_INFO.supportPhone})
+              </a>
+            </div>
+          )}
           {coverage && (
             <p className="text-xs text-brand-muted pt-2 border-t border-brand-border">
               <strong>{coverage.title}:</strong> {coverage.content}

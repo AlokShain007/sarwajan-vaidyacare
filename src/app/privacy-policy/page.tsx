@@ -76,7 +76,7 @@ export default function PrivacyPolicyPage() {
           <p className="font-bold text-brand-ink">5. Grievance Officer (Pending Legal Sign-off)</p>
           <p className="mt-1">
             Grievance Desk, {COMPANY_INFO.legalName}, {COMPANY_INFO.registeredOffice}. Email:{" "}
-            {COMPANY_INFO.supportEmail}.
+            {COMPANY_INFO.supportEmail} · Mobile: {COMPANY_INFO.supportPhone}.
           </p>
         </section>
       </div>

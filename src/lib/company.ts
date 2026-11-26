@@ -11,9 +11,10 @@ export const COMPANY_INFO = {
   state: "Bihar",
   jurisdiction: "Patna, Bihar, India",
   directors: ["Alok Kumar", "Abhijeet Pandey"],
-  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "care@sarwajanvaidyacare.in",
-  supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || "To be published after helpline activation",
-  supportWhatsapp: process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP || "",
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "vaidyacare.online@gmail.com",
+  supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || "+91 9708786223",
+  supportPhoneTel: "+919708786223",
+  supportWhatsapp: process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP || "919708786223",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sarwajanvaidyacare.in",
   emergencyHelplines: {
     nationalEmergency: "112",

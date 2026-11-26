@@ -127,10 +127,20 @@ export function Footer() {
           <p className="text-xs text-slate-300 leading-relaxed">
             <strong>{t.footer.emergencyTitle}</strong> {t.footer.emergencyBody}
           </p>
-          <p className="text-xs text-slate-300">
-            Support: {COMPANY_INFO.supportEmail}
-            <br />
-            <Link href="/contact" className="text-teal-300 underline">
+          <p className="text-xs text-slate-300 leading-relaxed space-y-1">
+            <span className="block">
+              Mobile:{" "}
+              <a href={`tel:${COMPANY_INFO.supportPhoneTel}`} className="text-teal-300 underline">
+                {COMPANY_INFO.supportPhone}
+              </a>
+            </span>
+            <span className="block">
+              Email:{" "}
+              <a href={`mailto:${COMPANY_INFO.supportEmail}`} className="text-teal-300 underline">
+                {COMPANY_INFO.supportEmail}
+              </a>
+            </span>
+            <Link href="/contact" className="inline-block text-teal-300 underline pt-1">
               {t.footer.contactLink}
             </Link>
           </p>

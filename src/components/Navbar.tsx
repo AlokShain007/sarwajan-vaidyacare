@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { assetPath } from "@/lib/assets";
+import { COMPANY_INFO } from "@/lib/company";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { LanguageToggle } from "./LanguageToggle";
 import { useLanguage } from "./LanguageProvider";
@@ -61,7 +62,19 @@ export function Navbar() {
       <div className="bg-brand-green-dark text-white text-xs py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <p className="font-medium">{t.topNotice}</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={`tel:${COMPANY_INFO.supportPhoneTel}`}
+              className="hidden sm:inline-flex items-center gap-1 font-semibold text-teal-200 hover:text-white transition-colors"
+            >
+              {COMPANY_INFO.supportPhone}
+            </a>
+            <a
+              href={`mailto:${COMPANY_INFO.supportEmail}`}
+              className="hidden md:inline-flex items-center gap-1 font-medium text-emerald-100 hover:text-white transition-colors"
+            >
+              {COMPANY_INFO.supportEmail}
+            </a>
             <Link
               href="/emergency-assistance"
               className="inline-flex items-center gap-1 font-semibold text-amber-200 hover:text-white transition-colors"

@@ -48,9 +48,20 @@ export default function AboutPage() {
           </div>
           <div className="bg-brand-surface rounded-2xl border border-brand-border p-4 space-y-1.5">
             <MapPin className="w-5 h-5 text-brand-green" />
-            <p className="text-xs font-bold uppercase text-brand-muted">Registered Office</p>
+            <p className="text-xs font-bold uppercase text-brand-muted">Registered Office & Contact</p>
             <p className="text-xs font-semibold text-brand-ink leading-relaxed">
               {COMPANY_INFO.registeredOffice}
+            </p>
+            <p className="text-xs text-brand-muted pt-1">
+              Mobile:{" "}
+              <a href={`tel:${COMPANY_INFO.supportPhoneTel}`} className="font-bold text-brand-green">
+                {COMPANY_INFO.supportPhone}
+              </a>
+              <br />
+              Email:{" "}
+              <a href={`mailto:${COMPANY_INFO.supportEmail}`} className="font-bold text-brand-green">
+                {COMPANY_INFO.supportEmail}
+              </a>
             </p>
           </div>
         </div>

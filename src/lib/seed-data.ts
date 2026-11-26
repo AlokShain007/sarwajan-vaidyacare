@@ -558,7 +558,7 @@ export const SEED_CONTENT_BLOCKS: SeedContentBlock[] = [
     key: "grievance_officer",
     title: "DPDP Act 2023 Grievance Officer",
     content:
-      "Grievance Desk, SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED, Road No. 5B, S K Vihar Colony, Beur, Patna, Phulwari, Bihar – 800002. Email: care@sarwajanvaidyacare.in",
+      "Grievance Desk, SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED, Road No. 5B, S K Vihar Colony, Beur, Patna, Phulwari, Bihar – 800002. Email: vaidyacare.online@gmail.com | Mobile: +91 9708786223",
   },
 ];
 
