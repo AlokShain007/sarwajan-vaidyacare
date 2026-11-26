@@ -27,9 +27,9 @@ interface SessionUser {
 const DESKTOP_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/home-healthcare", label: "Home Care" },
-  { href: "/doctor-consultation", label: "Consultations" },
+  { href: "/doctor-consultation", label: "Doctors" },
   { href: "/ayurvedic-wellness", label: "Ayurveda" },
-  { href: "/elderly-care", label: "Vaidya 24 Elder Care" },
+  { href: "/elderly-care", label: "Elder Care" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
 ];
@@ -79,36 +79,38 @@ export function Navbar() {
         </div>
       )}
 
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3 shrink-0">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-brand-border shadow-sm">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 min-w-0">
             <Image
               src={assetPath("/images/vaidya24-logo-horizontal.png")}
               alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
-              width={210}
-              height={78}
+              width={200}
+              height={74}
               priority
-              className="h-14 sm:h-16 w-auto object-contain"
+              className="h-11 sm:h-12 w-auto object-contain shrink-0"
             />
-            <div className="hidden sm:flex flex-col leading-tight border-l border-brand-border pl-3">
-              <span className="text-sm font-extrabold text-brand-ink tracking-tight">
+            <div className="hidden sm:flex flex-col leading-tight border-l border-brand-border pl-2.5 whitespace-nowrap">
+              <span className="text-xs 2xl:text-sm font-extrabold text-brand-ink tracking-tight">
                 SARWAJAN VAIDYACARE
               </span>
-              <span className="text-[10px] font-bold text-brand-teal tracking-wider uppercase">
+              <span className="text-[9px] 2xl:text-[10px] font-bold text-brand-teal tracking-wider uppercase">
                 Health Private Limited
               </span>
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-5 text-sm font-semibold text-brand-ink">
+          <nav className="hidden xl:flex items-center gap-1 text-[13px] font-semibold text-brand-ink">
             {DESKTOP_LINKS.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`transition-colors hover:text-brand-green ${
-                    active ? "text-brand-green underline underline-offset-8 decoration-2" : ""
+                  className={`whitespace-nowrap px-2.5 py-1.5 rounded-lg transition-colors ${
+                    active
+                      ? "bg-brand-green-light text-brand-green font-bold"
+                      : "hover:bg-brand-surface hover:text-brand-green"
                   }`}
                 >
                   {item.label}
@@ -117,40 +119,44 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2.5">
+          <div className="hidden md:flex items-center gap-2 shrink-0">
             <ThemeSwitcher />
             <Link
               href="/bookings"
-              className="px-3 py-2 text-sm font-semibold text-brand-ink hover:text-brand-green rounded-lg"
+              className={`whitespace-nowrap px-2.5 py-2 text-[13px] font-semibold rounded-lg transition-colors ${
+                pathname === "/bookings"
+                  ? "bg-brand-green-light text-brand-green font-bold"
+                  : "text-brand-ink hover:bg-brand-surface hover:text-brand-green"
+              }`}
             >
-              My Bookings
+              Bookings
             </Link>
             {user?.role === "ADMIN" && (
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg bg-brand-green-light text-brand-green border border-brand-border"
+                className="whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-2 text-[13px] font-semibold rounded-lg bg-brand-green-light text-brand-green border border-brand-border"
               >
-                <LayoutDashboard className="w-4 h-4" />
+                <LayoutDashboard className="w-3.5 h-3.5" />
                 Admin
               </Link>
             )}
             <Link
               href={user ? "/bookings" : "/login"}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg border border-brand-border hover:bg-brand-surface"
+              className="whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold rounded-xl border border-brand-border hover:bg-brand-surface transition-colors"
             >
-              <User className="w-4 h-4 text-brand-teal" />
-              {user ? user.name.split(" ")[0] : "Login"}
+              <User className="w-3.5 h-3.5 text-brand-teal shrink-0" />
+              <span>{user ? user.name.split(" ")[0] : "Login"}</span>
             </Link>
             <Link
               href="/book"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold rounded-lg bg-brand-green text-white hover:bg-brand-green-dark transition-colors shadow-sm"
+              className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-bold rounded-xl bg-brand-green text-white hover:bg-brand-green-dark transition-colors shadow-sm"
             >
-              <CalendarPlus className="w-4 h-4" />
-              Book Care
+              <CalendarPlus className="w-3.5 h-3.5 shrink-0" />
+              <span>Book Care</span>
             </Link>
           </div>
 
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2 shrink-0">
             <div className="md:hidden">
               <ThemeSwitcher compact />
             </div>
@@ -158,7 +164,7 @@ export function Navbar() {
               type="button"
               onClick={() => setDrawerOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-brand-border text-brand-ink"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-brand-border text-brand-ink hover:bg-brand-surface"
             >
               {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -166,7 +172,7 @@ export function Navbar() {
         </div>
 
         {drawerOpen && (
-          <div className="lg:hidden border-t border-brand-border bg-white px-4 py-4 space-y-2 shadow-lg">
+          <div className="xl:hidden border-t border-brand-border bg-white px-4 py-4 space-y-2 shadow-lg">
             <div className="grid grid-cols-2 gap-2">
               {[
                 { href: "/", label: "Home" },
