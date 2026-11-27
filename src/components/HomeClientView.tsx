@@ -7,16 +7,24 @@ import {
   Activity,
   ArrowRight,
   BadgeCheck,
+  Bandage,
   CalendarPlus,
+  Clock,
+  Droplets,
   HeartHandshake,
+  HeartPulse,
   Leaf,
   MapPin,
   PhoneCall,
   ShieldCheck,
   Siren,
   Stethoscope,
+  Syringe,
+  Wind,
+  Zap,
 } from "lucide-react";
 import { assetPath } from "@/lib/assets";
+import { COMPANY_INFO } from "@/lib/company";
 import type { SeedCategory, SeedContentBlock, SeedService } from "@/lib/seed-data";
 import { ServiceCard } from "./ServiceCard";
 import { useLanguage } from "./LanguageProvider";
@@ -34,80 +42,215 @@ export function HomeClientView({
 }) {
   const { lang, t } = useLanguage();
 
+  const quickNursingActions =
+    lang === "hi"
+      ? [
+          {
+            title: "इंजेक्शन सहायता",
+            price: "₹249+ से",
+            eta: "20–30 मिनट",
+            href: "/services?category=injections",
+            bookHref: "/book?service=vitamin-b12-injection&urgent=1",
+            icon: Syringe,
+          },
+          {
+            title: "IV ड्रिप / इन्फ्यूजन",
+            price: "₹449+ से",
+            eta: "30–150 मिनट",
+            href: "/services?category=iv-drips-and-infusions",
+            bookHref: "/book?service=iv-hydration-drip&urgent=1",
+            icon: Droplets,
+          },
+          {
+            title: "घाव व ड्रेसिंग केयर",
+            price: "₹348+ से",
+            eta: "20–45 मिनट",
+            href: "/services?category=wound-care",
+            bookHref: "/book?service=wound-dressing&urgent=1",
+            icon: Bandage,
+          },
+          {
+            title: "कैथेटर व ट्यूब केयर",
+            price: "₹648+ से",
+            eta: "20–45 मिनट",
+            href: "/services?category=catheter-and-tube-care",
+            bookHref: "/book?service=catheter-maintenance&urgent=1",
+            icon: HeartPulse,
+          },
+          {
+            title: "होम नेबुलाइजेशन",
+            price: "₹199+ से",
+            eta: "30 मिनट",
+            href: "/services?category=respiratory-care",
+            bookHref: "/book?service=home-nebulisation&urgent=1",
+            icon: Wind,
+          },
+          {
+            title: "टीकाकरण (वैक्सीन)",
+            price: "₹249+ से",
+            eta: "20 मिनट",
+            href: "/services?category=vaccinations",
+            bookHref: "/book?service=tetanus-shot&urgent=1",
+            icon: ShieldCheck,
+          },
+          {
+            title: "12-लीड ECG व ब्लड टेस्ट",
+            price: "₹229+ से",
+            eta: "15–30 मिनट",
+            href: "/services?category=home-diagnostics",
+            bookHref: "/book?service=ecg-at-home-12-lead&urgent=1",
+            icon: Activity,
+          },
+          {
+            title: "परामर्श एवं रिन्यूअल",
+            price: "₹149 से",
+            eta: "15–40 मिनट",
+            href: "/services?category=doctor-consultation",
+            bookHref: "/book?service=at-home-consultation&urgent=1",
+            icon: Stethoscope,
+          },
+        ]
+      : [
+          {
+            title: "Injections at Home",
+            price: "From ₹249+",
+            eta: "20–30 min",
+            href: "/services?category=injections",
+            bookHref: "/book?service=vitamin-b12-injection&urgent=1",
+            icon: Syringe,
+          },
+          {
+            title: "IV Drips & Infusions",
+            price: "From ₹449+",
+            eta: "30–150 min",
+            href: "/services?category=iv-drips-and-infusions",
+            bookHref: "/book?service=iv-hydration-drip&urgent=1",
+            icon: Droplets,
+          },
+          {
+            title: "Wound & Stitch Care",
+            price: "From ₹348+",
+            eta: "20–45 min",
+            href: "/services?category=wound-care",
+            bookHref: "/book?service=wound-dressing&urgent=1",
+            icon: Bandage,
+          },
+          {
+            title: "Catheter & NG Tube",
+            price: "From ₹648+",
+            eta: "20–45 min",
+            href: "/services?category=catheter-and-tube-care",
+            bookHref: "/book?service=catheter-maintenance&urgent=1",
+            icon: HeartPulse,
+          },
+          {
+            title: "Home Nebulisation",
+            price: "From ₹199+",
+            eta: "30 min",
+            href: "/services?category=respiratory-care",
+            bookHref: "/book?service=home-nebulisation&urgent=1",
+            icon: Wind,
+          },
+          {
+            title: "Home Vaccinations",
+            price: "From ₹249+",
+            eta: "20 min",
+            href: "/services?category=vaccinations",
+            bookHref: "/book?service=tetanus-shot&urgent=1",
+            icon: ShieldCheck,
+          },
+          {
+            title: "Home ECG & Blood Tests",
+            price: "From ₹229+",
+            eta: "15–30 min",
+            href: "/services?category=home-diagnostics",
+            bookHref: "/book?service=ecg-at-home-12-lead&urgent=1",
+            icon: Activity,
+          },
+          {
+            title: "At-Home Consultation",
+            price: "From ₹149",
+            eta: "15–40 min",
+            href: "/services?category=doctor-consultation",
+            bookHref: "/book?service=at-home-consultation&urgent=1",
+            icon: Stethoscope,
+          },
+        ];
+
   const modules =
     lang === "hi"
       ? [
           {
             href: "/home-healthcare",
-            title: "होम हेल्थकेयर",
-            desc: "घर पर निर्धारित इंजेक्शन, ड्रेसिंग, नेबुलाइजेशन, ECG और नर्सिंग देखभाल।",
+            title: "त्वरित होम नर्सिंग",
+            desc: "इंजेक्शन, IV ड्रिप, घाव ड्रेसिंग, कैथेटर केयर, नेबुलाइजेशन और टीकाकरण।",
+            icon: Syringe,
+            badge: "त्वरित नर्स सहायता",
+          },
+          {
+            href: "/services?category=home-diagnostics",
+            title: "होम ECG और ब्लड टेस्ट",
+            desc: "घर पर 12-लीड ECG, CBC, शुगर, HbA1c, थायरॉयड, LFT, KFT और यूरिन सैंपल।",
             icon: Activity,
-            badge: "ड्राफ्ट – सत्यापन लंबित",
-          },
-          {
-            href: "/doctor-consultation",
-            title: "डॉक्टर परामर्श",
-            desc: "टेली-परामर्श एवं नर्स-सहायक होम डॉक्टर मूल्यांकन।",
-            icon: Stethoscope,
-            badge: "टेलीमेडिसिन दिशानिर्देश",
-          },
-          {
-            href: "/ayurvedic-wellness",
-            title: "आयुर्वेद एवं स्वास्थ्य",
-            desc: "BAMS चिकित्सकों द्वारा प्रकृति, जीवनशैली एवं निवारक परामर्श।",
-            icon: Leaf,
-            badge: "BAMS ऑनबोर्डिंग जारी",
+            badge: "डोरस्टेप डायग्नोस्टिक्स",
           },
           {
             href: "/elderly-care",
-            title: "वैद्य 24 वरिष्ठ सेवा",
-            desc: "बिहार में बुजुर्गों के लिए नियमित वाइटल्स जांच एवं दवा सहायता।",
+            title: "वैद्य 24 वरिष्ठ नर्सिंग",
+            desc: "बिहार में बुजुर्गों के लिए नियमित वाइटल्स जांच, बेडसोर केयर और दवा सहायता।",
             icon: HeartHandshake,
             badge: "वैद्य 24 पहचान",
           },
           {
             href: "/emergency-assistance",
-            title: "वैद्य 24 आपातकाल",
-            desc: "24×7 ट्रायेज समन्वय और तत्काल 108 / 112 सहायता मार्गदर्शन।",
+            title: "वैद्य 24 त्वरित सहायता",
+            desc: "24×7 ट्रायेज समन्वय और तत्काल 108 / 112 एम्बुलेंस सहायता मार्गदर्शन।",
             icon: Siren,
             badge: "वैद्य 24 पहचान",
+          },
+          {
+            href: "/ayurvedic-wellness",
+            title: "आयुर्वेद एवं रिहैब",
+            desc: "फिजियोथेरेपी सहायता एवं BAMS चिकित्सकों द्वारा निवारक स्वास्थ्य मार्गदर्शन।",
+            icon: Leaf,
+            badge: "सहायक देखभाल",
           },
         ]
       : [
           {
             href: "/home-healthcare",
-            title: "Home Healthcare",
-            desc: "Prescribed injections, wound dressing, nebulisation, ECG & nursing care at home.",
+            title: "Quick Home Nursing",
+            desc: "Injections, IV drips, wound dressing, catheter care, nebulisation & vaccines.",
+            icon: Syringe,
+            badge: "Immediate Dispatch",
+          },
+          {
+            href: "/services?category=home-diagnostics",
+            title: "Home ECG & Blood Tests",
+            desc: "12-lead ECG, CBC, blood glucose, HbA1c, thyroid, kidney & liver sample collection.",
             icon: Activity,
-            badge: "Draft – Pending Verification",
-          },
-          {
-            href: "/doctor-consultation",
-            title: "Doctor Consultation",
-            desc: "Tele-consultation & nurse-assisted home physician evaluations.",
-            icon: Stethoscope,
-            badge: "Telemedicine Guidelines Aligned",
-          },
-          {
-            href: "/ayurvedic-wellness",
-            title: "Ayurvedic & Wellness",
-            desc: "BAMS physician-guided Prakriti, lifestyle, and preventive wellness care.",
-            icon: Leaf,
-            badge: "Pending BAMS Onboarding",
+            badge: "Doorstep Lab Support",
           },
           {
             href: "/elderly-care",
-            title: "Vaidya 24 Elderly Care",
-            desc: "Routine senior vitals, medicine adherence & family health updates in Bihar.",
+            title: "Vaidya 24 Senior Nursing",
+            desc: "Regular vitals checks, bedsore care, tube maintenance & daily caregiver updates.",
             icon: HeartHandshake,
             badge: "वैद्य 24 Identity",
           },
           {
             href: "/emergency-assistance",
-            title: "Vaidya 24 Emergency",
-            desc: "24×7 triage coordination and immediate 108 / 112 escalation guidance.",
+            title: "Vaidya 24 Urgent Help",
+            desc: "24×7 rapid triage coordination and immediate 108 / 112 escalation support.",
             icon: Siren,
             badge: "वैद्य 24 Identity",
+          },
+          {
+            href: "/ayurvedic-wellness",
+            title: "Rehab & Wellness",
+            desc: "Post-op physiotherapy mobility support and preventive Ayurvedic wellness guidance.",
+            icon: Leaf,
+            badge: "Supportive Care",
           },
         ];
 
@@ -116,7 +259,7 @@ export function HomeClientView({
       ? [
           {
             title: "प्रमाणीकरण और पहचान सत्यापन",
-            body: "नियुक्ति से पहले नर्सों एवं चिकित्सकों का राज्य काउंसिल पंजीकरण, आधार KYC और पुलिस सत्यापन।",
+            body: "नियुक्ति से पहले नर्सों का राज्य नर्सिंग काउंसिल पंजीकरण, आधार KYC और पुलिस सत्यापन।",
           },
           {
             title: "एकल-उपयोग स्टराइल किट",
@@ -129,16 +272,16 @@ export function HomeClientView({
         ]
       : [
           {
-            title: "Credential & Identity Verification",
-            body: "Nurses and clinicians undergo state council registration verification, Aadhaar KYC, and police verification before assignment.",
+            title: "Verified GNM / BSc Nursing Staff",
+            body: "Every nurse undergoes state nursing council registration check, Aadhaar KYC, and background verification before assignment.",
           },
           {
-            title: "Single-Use Sterile Consumables",
-            body: "All procedure kits are sealed, tamper-evident, and opened in front of the patient with proper biohazard sharps disposal.",
+            title: "Sealed Single-Use Sterile Kits",
+            body: "Every nursing visit uses tamper-evident sterile consumables opened in front of the patient with safe sharps disposal.",
           },
           {
-            title: "Prescription-First Medication Rule",
-            body: "Injections, infusions, and prescription therapies are administered strictly against valid registered medical practitioner orders.",
+            title: "Prescription-First Safety Protocol",
+            body: "Injections, infusions, nebulisation, and catheter insertions strictly follow valid physician prescriptions.",
           },
         ];
 
@@ -147,35 +290,35 @@ export function HomeClientView({
       ? [
           {
             step: "01",
-            title: "सेवा और समय चुनें",
-            body: "सेवा या पैकेज चुनें, रोगी का विवरण, पटना का पता और पसंदीदा समय स्लॉट दर्ज करें।",
+            title: "नर्सिंग सेवा चुनें",
+            body: "इंजेक्शन, IV ड्रिप, ड्रेसिंग, कैथेटर या ब्लड टेस्ट चुनें और रोगी का विवरण दर्ज करें।",
           },
           {
             step: "02",
-            title: "बुकिंग आईडी प्राप्त करें",
-            body: "तुरंत बुकिंग आईडी (SVC-...) प्राप्त करें और 'बुकिंग' पेज पर स्थिति ट्रैक करें।",
+            title: "पता और तुरंत स्लॉट चुनें",
+            body: "पटना का पता और 'नेक्स्ट अवेलेबल / अर्जेंट' या पसंदीदा समय स्लॉट चुनें।",
           },
           {
             step: "03",
-            title: "सुरक्षित सेवा एवं डिजिटल सारांश",
-            body: "सत्यापित स्टाफ समय पर पहुंचता है या ऑनलाइन जुड़ता है, और पारदर्शी डिजिटल सारांश मिलता है।",
+            title: "नर्स आगमन व पारदर्शी भुगतान",
+            body: "प्रमाणित नर्स स्टराइल किट के साथ घर पहुंचती हैं; विज़िट के बाद UPI/कैश या ऑनलाइन भुगतान करें।",
           },
         ]
       : [
           {
             step: "01",
-            title: "Select Service & Slot",
-            body: "Choose a healthcare service or package, enter patient details, address in Patna, and preferred appointment window.",
+            title: "1. Service & 2. Patient",
+            body: "Pick the immediate nursing procedure (injection, IV drip, wound care, catheter, ECG) and select patient details.",
           },
           {
             step: "02",
-            title: "Receive Booking ID & Confirmation",
-            body: "Get an instant Booking ID (SVC-...) and track coordinator confirmation & status updates inside My Bookings.",
+            title: "3. Address & Urgent Slot",
+            body: "Enter your Patna address and select 'Next Available / Urgent' or a preferred 2-hour visit window.",
           },
           {
             step: "03",
-            title: "Care Delivery & Digital Summary",
-            body: "Verified clinician arrives or connects remotely as scheduled, followed by structured visit records and transparent billing.",
+            title: "4. Payment & Nurse Arrival",
+            body: "Get instant Booking ID (SVC-...). A certified nurse arrives with a sterile kit; pay on visit or online.",
           },
         ];
 
@@ -185,83 +328,90 @@ export function HomeClientView({
           {
             href: "/home-healthcare",
             img: "/images/real-home-nursing.jpg",
-            title: "होम नर्सिंग एवं वरिष्ठ जांच",
-            caption: "बीपी जांच, ड्रेसिंग, इंजेक्शन और बुजुर्गों की देखभाल के लिए सम्मानजनक घरेलू सेवा।",
+            title: "बेडसाइड नर्सिंग, इंजेक्शन एवं IV ड्रिप",
+            caption: "अस्पताल जाए बिना घर पर सुरक्षित इंजेक्शन, IV ड्रिप, ड्रेसिंग और वाइटल्स जांच।",
           },
           {
-            href: "/doctor-consultation",
-            img: "/images/real-doctor-consult.jpg",
-            title: "डॉक्टर टेली-परामर्श एवं होम समीक्षा",
-            caption: "घर पर नर्स द्वारा वाइटल्स जांच के साथ पंजीकृत डॉक्टर से वीडियो परामर्श।",
+            href: "/services?category=wound-care",
+            img: "/images/svc-wound-care.jpg",
+            title: "पोस्ट-सर्जरी, ड्रेसिंग व कैथेटर केयर",
+            caption: "बेडरोगियों और वरिष्ठ नागरिकों के लिए प्रशिक्षित नर्सों द्वारा संवेदनशील बेडसाइड देखभाल।",
           },
           {
-            href: "/ayurvedic-wellness",
-            img: "/images/real-ayurveda.jpg",
-            title: "पारंपरिक आयुर्वेदिक एवं प्रकृति देखभाल",
-            caption: "योग्य BAMS चिकित्सकों के मार्गदर्शन में निवारक जीवनशैली एवं स्वास्थ्य योजना।",
+            href: "/services?category=home-diagnostics",
+            img: "/images/svc-blood-test.jpg",
+            title: "होम ECG एवं डोरस्टेप ब्लड सैंपल",
+            caption: "सुबह घर से ही 12-लीड ECG, शुगर, CBC, थायरॉयड और किडनी/लिवर टेस्ट सैंपल कलेक्शन।",
           },
         ]
       : [
           {
             href: "/home-healthcare",
             img: "/images/real-home-nursing.jpg",
-            title: "Home Nursing & Senior Vitals",
+            title: "Immediate Bedside Nursing & IV Support",
             caption:
-              "Respectful doorstep nursing support for BP checks, wound dressing, injections, and elderly monitoring.",
+              "Fast, sterile home administration for injections, IV drips, nebulisation, and post-op wound dressing.",
           },
           {
-            href: "/doctor-consultation",
-            img: "/images/real-doctor-consult.jpg",
-            title: "Doctor Tele-Consultation & Home Review",
+            href: "/services?category=wound-care",
+            img: "/images/svc-wound-care.jpg",
+            title: "Wound, Catheter & Post-Discharge Care",
             caption:
-              "Connect with registered physicians remotely or with nurse-assisted home diagnostic capture.",
+              "Dignified, infection-safe wound dressing, stitch removal, catheter, and NG tube support at home.",
           },
           {
-            href: "/ayurvedic-wellness",
-            img: "/images/real-ayurveda.jpg",
-            title: "Traditional Ayurvedic & Prakriti Wellness",
+            href: "/services?category=home-diagnostics",
+            img: "/images/svc-blood-test.jpg",
+            title: "Home ECG & Doorstep Lab Collection",
             caption:
-              "Preventive lifestyle guidance and restorative wellness routines led by qualified BAMS practitioners.",
+              "Portable 12-lead ECG and painless home blood/urine sample collection without waiting in lab queues.",
           },
         ];
 
   return (
     <div className="space-y-12 pb-10">
-      {/* Hero Section */}
+      {/* Immediate Nursing Hero Section */}
       <section className="bg-gradient-to-br from-brand-green-dark via-brand-green to-brand-teal text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold">
-              <MapPin className="w-3.5 h-3.5 text-teal-200" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
+              <Zap className="w-3.5 h-3.5 text-amber-300" />
               <span>{t.home.locationBadge}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-              {t.home.heroTitleStart} <span className="text-teal-200">Vaidya 24</span>{" "}
-              {t.home.heroTitleEnd}
+              {t.home.heroTitleStart}{" "}
+              <span className="text-teal-200">{t.home.heroTitleEnd}</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-emerald-50/90 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-emerald-50/95 leading-relaxed max-w-2xl">
               {t.home.heroSubtitle}
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
-                href="/book"
+                href="/book?urgent=1"
                 className="hero-cta-white inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-brand-green-dark font-extrabold text-sm hover:bg-emerald-50 transition-colors shadow-md"
               >
                 <CalendarPlus className="w-4 h-4" />
                 {t.home.bookService}
               </Link>
+              <a
+                href={`tel:${COMPANY_INFO.supportPhoneTel}`}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-amber-400 text-brand-ink font-extrabold text-sm hover:bg-amber-300 transition-colors shadow-md"
+              >
+                <PhoneCall className="w-4 h-4" />
+                {t.home.callDesk} ({COMPANY_INFO.supportPhone})
+              </a>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 border border-white/30 text-white font-bold text-sm hover:bg-white/20 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 border border-white/30 text-white font-bold text-sm hover:bg-white/20 transition-colors"
               >
                 {t.home.exploreServices}
               </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 pt-3 max-w-lg text-xs">
+            <div className="grid grid-cols-3 gap-3 pt-2 max-w-xl text-xs">
               <div className="bg-white/10 rounded-xl p-3 border border-white/15">
                 <p className="font-extrabold text-sm">{t.home.stat1Title}</p>
                 <p className="text-emerald-100 mt-0.5">{t.home.stat1Sub}</p>
@@ -277,32 +427,64 @@ export function HomeClientView({
             </div>
           </div>
 
+          {/* Right Panel: Quick Immediate Nursing Request Card */}
           <div className="lg:col-span-5">
             <div className="bg-white rounded-3xl p-4 sm:p-5 shadow-xl border border-white/30 text-brand-ink space-y-4">
-              <div className="relative overflow-hidden rounded-2xl aspect-[16/10] bg-brand-surface">
+              <div className="relative overflow-hidden rounded-2xl aspect-[16/9] bg-brand-surface">
                 <Image
                   src={assetPath("/images/real-home-nursing.jpg")}
-                  alt="Certified nurse checking patient blood pressure at home in Bihar"
+                  alt="Certified nurse providing immediate bedside care at home in Patna"
                   fill
                   priority
                   className="object-cover"
                 />
-              </div>
-              <div className="flex items-center justify-between gap-3 pt-1">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
-                    {t.home.careIdentityLabel}
-                  </p>
-                  <p className="text-sm font-bold text-brand-ink">{t.home.careIdentitySub}</p>
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-brand-ink/85 backdrop-blur text-white rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-bold">
+                    <MapPin className="w-3.5 h-3.5 text-teal-300" />
+                    Patna Nursing Dispatch Active
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500 text-white font-extrabold text-[10px]">
+                    Sterile Kit Included
+                  </span>
                 </div>
-                <div className="logo-surface rounded-xl p-1.5 shrink-0">
-                  <Image
-                    src={assetPath("/images/vaidya24-logo-vertical.png")}
-                    alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
-                    width={120}
-                    height={140}
-                    className="h-14 w-auto object-contain shrink-0"
-                  />
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
+                      {t.home.careIdentityLabel}
+                    </p>
+                    <p className="text-sm font-bold text-brand-ink">{t.home.careIdentitySub}</p>
+                  </div>
+                  <div className="logo-surface rounded-xl p-1 shrink-0">
+                    <Image
+                      src={assetPath("/images/vaidya24-logo-vertical.png")}
+                      alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
+                      width={96}
+                      height={112}
+                      className="h-11 w-auto object-contain shrink-0"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  {quickNursingActions.slice(0, 4).map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.title}
+                        href={item.bookHref}
+                        className="flex items-center gap-2 rounded-xl bg-brand-surface hover:bg-brand-green-light border border-brand-border px-2.5 py-2 transition-colors"
+                      >
+                        <Icon className="w-4 h-4 text-brand-green shrink-0" />
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-brand-ink truncate">{item.title}</p>
+                          <p className="text-[10px] font-semibold text-brand-teal">{item.price}</p>
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -310,9 +492,74 @@ export function HomeClientView({
         </div>
       </section>
 
+      {/* One-Tap Immediate Nursing Support Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 space-y-5">
+        <div className="bg-white rounded-3xl border border-brand-border p-5 sm:p-7 shadow-sm space-y-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-widest text-brand-teal inline-flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-amber-600" />
+                {t.home.quickHelpEyebrow}
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-1">
+                {t.home.quickHelpHeading}
+              </h2>
+              <p className="text-sm text-brand-muted mt-1">{t.home.quickHelpSub}</p>
+            </div>
+            <Link
+              href="/book?urgent=1"
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-green text-white text-xs font-extrabold hover:bg-brand-green-dark"
+            >
+              <Zap className="w-3.5 h-3.5" />
+              {t.home.scheduleVisit}
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {quickNursingActions.map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <div
+                  key={cat.title}
+                  className="rounded-2xl border border-brand-border bg-brand-surface p-4 flex flex-col justify-between gap-3 hover:border-brand-green transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="w-10 h-10 rounded-xl bg-brand-green-light text-brand-green flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-muted bg-white px-2 py-0.5 rounded-full border border-brand-border">
+                      <Clock className="w-3 h-3 text-brand-teal" />
+                      {cat.eta}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-extrabold text-brand-ink">{cat.title}</h3>
+                    <p className="text-xs font-bold text-brand-green mt-0.5">{cat.price}</p>
+                  </div>
+                  <div className="flex items-center gap-2 pt-1">
+                    <Link
+                      href={cat.href}
+                      className="flex-1 text-center py-1.5 rounded-lg border border-brand-border bg-white text-[11px] font-bold text-brand-ink hover:bg-brand-green-light"
+                    >
+                      View Options
+                    </Link>
+                    <Link
+                      href={cat.bookHref}
+                      className="flex-1 text-center py-1.5 rounded-lg bg-brand-green text-white text-[11px] font-bold hover:bg-brand-green-dark"
+                    >
+                      Quick Book
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Launch Verification Banner */}
       {launchNotice && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-6">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="text-sm text-amber-950">
               <p className="font-extrabold">{launchNotice.title}</p>
@@ -328,7 +575,31 @@ export function HomeClientView({
         </section>
       )}
 
-      {/* 5 Core Care Modules */}
+      {/* Featured Nursing Procedures */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-teal">
+              {t.home.catalogueEyebrow}
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-1">
+              {t.home.catalogueHeading}
+            </h2>
+            <p className="text-sm text-brand-muted mt-1">{t.home.catalogueSub}</p>
+          </div>
+          <Link href="/pricing" className="text-sm font-bold text-brand-green hover:underline">
+            {t.home.fullPricingTable}
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {featuredServices.map((service) => (
+            <ServiceCard key={service.id} service={service} />
+          ))}
+        </div>
+      </section>
+
+      {/* 5 Care Modules (Nursing-first) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
@@ -372,31 +643,7 @@ export function HomeClientView({
         </div>
       </section>
 
-      {/* Featured Services */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-teal">
-              {t.home.catalogueEyebrow}
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-1">
-              {t.home.catalogueHeading}
-            </h2>
-            <p className="text-sm text-brand-muted mt-1">{t.home.catalogueSub}</p>
-          </div>
-          <Link href="/pricing" className="text-sm font-bold text-brand-green hover:underline">
-            {t.home.fullPricingTable}
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {featuredServices.map((service) => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
-        </div>
-      </section>
-
-      {/* Real-World Care Visual Showcase */}
+      {/* Real-World Nursing Visual Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
@@ -407,7 +654,7 @@ export function HomeClientView({
               {t.home.showcaseHeading}
             </h2>
           </div>
-          <Link href="/book" className="text-sm font-bold text-brand-green hover:underline">
+          <Link href="/book?urgent=1" className="text-sm font-bold text-brand-green hover:underline">
             {t.home.scheduleVisit}
           </Link>
         </div>
@@ -479,7 +726,7 @@ export function HomeClientView({
         </div>
       </section>
 
-      {/* Clinical Standards & Simple 3-Step Workflow */}
+      {/* Clinical Standards & 4-Step Quick Workflow */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-3xl border border-brand-border p-6 sm:p-8 space-y-5">
           <div className="flex items-center gap-2 text-brand-green">
@@ -525,4 +772,3 @@ export function HomeClientView({
     </div>
   );
 }
-

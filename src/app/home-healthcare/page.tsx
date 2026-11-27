@@ -28,7 +28,7 @@ export default async function HomeHealthcarePage() {
         "Mandatory doctor prescription for Rx injections/IV",
         "Structured digital care summary after visits",
       ]}
-      complianceNotice="Listed baseline fees from ₹199–₹999 are marked Draft – Pending Verification (derived from public reference snapshots on 2026-11-25) and await Patna rate-card confirmation."
+      complianceNotice="Listed baseline fees from ₹199–₹1,598+ (+ indicates starting price) are marked Draft – Pending Verification and await Patna rate-card confirmation."
       services={services}
       packages={packages.filter((p) => p.moduleType === "HOME_HEALTHCARE")}
       illustrationSrc="/images/real-home-nursing.jpg"

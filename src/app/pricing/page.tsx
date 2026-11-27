@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertCircle, Tag } from "lucide-react";
 import { listDiscounts, listPackages, listServices } from "@/lib/store";
+import { formatServicePrice } from "@/lib/seed-data";
 import { VERIFICATION_LABELS } from "@/lib/company";
 
 export const dynamic = "force-dynamic";
@@ -41,9 +42,10 @@ export default async function PricingPage() {
         <div>
           <p className="font-bold">Rate Verification & Compliance Notice</p>
           <p className="mt-0.5 text-amber-900">
-            Baseline numbers carrying the source <em>Public Reference Archive (2026-11-25)</em>{" "}
-            are retained strictly as unverified draft benchmarks and do not represent confirmed Patna
-            operational tariffs until marked <strong>Verified</strong> by company directors.
+            Baseline numbers carrying the source <em>Extracted Nurse Service Catalog (2026-11-27)</em> or{" "}
+            <em>Public Reference Archive (2026-11-25)</em> are retained strictly as unverified draft
+            benchmarks (+ indicates starting price) and do not represent confirmed Patna operational
+            tariffs until marked <strong>Verified</strong> by company directors.
           </p>
         </div>
       </div>
@@ -74,11 +76,16 @@ export default async function PricingPage() {
                         <Link href={`/services/${svc.slug}`} className="hover:text-brand-green">
                           {svc.name}
                         </Link>
+                        {svc.requiresPrescription && (
+                          <span className="ml-2 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                            Rx Required
+                          </span>
+                        )}
                       </td>
                       <td className="py-3.5 px-4 text-brand-muted">{svc.category.name}</td>
                       <td className="py-3.5 px-4 text-brand-muted">~{svc.durationMinutes} min</td>
                       <td className="py-3.5 px-4 font-extrabold text-brand-green">
-                        {svc.basePriceInr !== null ? `₹${svc.basePriceInr}` : "Pending Quote"}
+                        {svc.basePriceInr !== null ? formatServicePrice(svc) : "Pending Quote"}
                       </td>
                       <td className="py-3.5 px-4 text-xs text-brand-muted">
                         {svc.pricingSource} ({svc.sourceCapturedAt})

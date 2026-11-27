@@ -16,19 +16,19 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY_INFO.siteUrl),
   title: {
-    default: `${COMPANY_INFO.shortBrand} — Home Healthcare, Doctor Consultation & Vaidya 24 | Patna`,
+    default: `${COMPANY_INFO.shortBrand} — Immediate Home Nursing, Bedside Care & Vaidya 24 | Patna`,
     template: `%s | ${COMPANY_INFO.shortBrand}`,
   },
   description:
-    "Independent healthcare platform operated by SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED in Patna, Bihar. Home nursing, doctor consultation, Ayurvedic wellness, and Vaidya 24 elderly & emergency coordination.",
+    "Immediate home nursing and quick bedside support operated by SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED in Patna, Bihar. Injections, IV drips, wound dressing, catheter care, nebulisation, vaccinations, and Vaidya 24 urgent care.",
   keywords: [
     "Sarwajan VaidyaCare",
     "Vaidya 24 Bihar",
-    "home healthcare Patna",
-    "elderly care Patna",
-    "doctor consultation Patna",
-    "Ayurvedic wellness Bihar",
     "home nursing Patna",
+    "immediate nurse home visit Patna",
+    "IV drip at home Patna",
+    "wound dressing at home Patna",
+    "injection at home Patna",
   ],
   icons: {
     icon: assetPath("/images/vaidya24-icon.png"),
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: COMPANY_INFO.legalName,
-    title: `${COMPANY_INFO.shortBrand} — Trusted Home & Holistic Healthcare in Bihar`,
+    title: `${COMPANY_INFO.shortBrand} — Immediate Home Nursing & Quick Bedside Care in Bihar`,
     description:
-      "Home healthcare, tele-consultation, Ayurvedic wellness, and Vaidya 24 elderly care & emergency response coordination.",
+      "Immediate home nursing support for injections, IV drips, wound care, catheter care, nebulisation, blood tests, and Vaidya 24 elderly & urgent care.",
   },
 };
 

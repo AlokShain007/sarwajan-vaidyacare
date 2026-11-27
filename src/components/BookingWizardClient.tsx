@@ -3,7 +3,16 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, CreditCard, Lock, ShieldCheck, Tag } from "lucide-react";
-import type { SeedCategory, SeedPackage, SeedService } from "@/lib/seed-data";
+import {
+  BOOKING_STEPS,
+  formatServicePrice,
+  getServiceFeatures,
+  PATIENT_SELECTION_OPTIONS,
+  type PatientSelectionOption,
+  type SeedCategory,
+  type SeedPackage,
+  type SeedService,
+} from "@/lib/seed-data";
 import type { StoredBooking } from "@/lib/store";
 import { VERIFICATION_LABELS } from "@/lib/company";
 
@@ -61,10 +70,18 @@ export function BookingWizardClient({
     matchedPkg?.id || packages[0]?.id || ""
   );
 
+  const [urgentMode, setUrgentMode] = useState(false);
+
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     const svcSlug = sp.get("service");
     const pkgSlug = sp.get("package");
+    const isUrgent = sp.get("urgent") === "1";
+    if (isUrgent) {
+      setUrgentMode(true);
+      setAppointmentDate(new Date().toISOString().slice(0, 10));
+      setAppointmentTime("Next Available / Urgent Coordination");
+    }
     if (pkgSlug) {
       const p = packages.find((item) => item.slug === pkgSlug);
       if (p) {
@@ -90,6 +107,7 @@ export function BookingWizardClient({
   const [appointmentTime, setAppointmentTime] = useState<string>(TIME_SLOTS[1]);
   const [patientName, setPatientName] = useState(userDefaults?.name || "");
   const [patientAge, setPatientAge] = useState("");
+  const [patientGroup, setPatientGroup] = useState<PatientSelectionOption>("All");
   const [patientGender, setPatientGender] = useState<
     "Female" | "Male" | "Other" | "Prefer not to say"
   >("Prefer not to say");
@@ -177,7 +195,10 @@ export function BookingWizardClient({
           pincode,
           appointmentDate,
           appointmentTime,
-          notes,
+          notes:
+            patientGroup !== "All" && !notes.includes(`[Patient: ${patientGroup}]`)
+              ? `[Patient: ${patientGroup}] ${notes}`.trim()
+              : notes,
           prescriptionFileName,
           discountCode: discountResult?.appliedCode || discountCode || null,
           paymentMethod,
@@ -287,10 +308,44 @@ export function BookingWizardClient({
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
       <div className="lg:col-span-8 space-y-6">
-        {/* Step 1: Service or Package */}
+        {urgentMode && (
+          <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-950">
+            <div>
+              <p className="font-extrabold text-sm">Immediate Nursing Support Selected</p>
+              <p className="mt-0.5">
+                Today&apos;s date and <strong>Next Available / Urgent Coordination</strong> slot are
+                pre-selected. For life-threatening emergencies, call <strong>112</strong> or{" "}
+                <strong>108</strong> immediately.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setUrgentMode(false)}
+              className="px-3 py-1.5 rounded-lg border border-amber-400 font-bold hover:bg-amber-100"
+            >
+              Switch to Scheduled Visit
+            </button>
+          </div>
+        )}
+
+        <div className="bg-white rounded-2xl border border-brand-border p-4 grid grid-cols-4 gap-2">
+          {BOOKING_STEPS.map((s) => (
+            <div
+              key={s.key}
+              className="flex items-center gap-2 rounded-xl bg-brand-surface px-3 py-2 border border-brand-border/70"
+            >
+              <span className="w-6 h-6 rounded-full bg-brand-green text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                {s.step}
+              </span>
+              <span className="text-xs font-bold text-brand-ink truncate">{s.label}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Step 1: Service */}
         <section className="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-extrabold text-brand-ink">1. Select Care Option</h2>
+            <h2 className="text-lg font-extrabold text-brand-ink">1. Service</h2>
             <div className="inline-flex rounded-xl bg-brand-surface p-1 border border-brand-border">
               <button
                 type="button"
@@ -349,7 +404,7 @@ export function BookingWizardClient({
                   {filteredServices.map((svc) => (
                     <option key={svc.id} value={svc.id}>
                       {svc.name}{" "}
-                      {svc.basePriceInr !== null ? `(₹${svc.basePriceInr})` : "(Rate Pending)"}
+                      {svc.basePriceInr !== null ? `(${formatServicePrice(svc)})` : "(Rate Pending)"}
                     </option>
                   ))}
                 </select>
@@ -376,9 +431,11 @@ export function BookingWizardClient({
           )}
 
           {bookingMode === "SERVICE" && activeService && (
-            <div className="bg-brand-surface border border-brand-border rounded-xl p-3.5 text-xs space-y-1">
+            <div className="bg-brand-surface border border-brand-border rounded-xl p-3.5 text-xs space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-bold text-brand-ink">{activeService.name}</span>
+                <span className="font-bold text-brand-ink">
+                  {activeService.name} · ~{activeService.durationMinutes} min
+                </span>
                 <span
                   className={`px-2 py-0.5 rounded-full border font-semibold ${
                     VERIFICATION_LABELS[activeService.verificationStatus].tone
@@ -388,79 +445,50 @@ export function BookingWizardClient({
                 </span>
               </div>
               <p className="text-brand-muted">{activeService.shortDescription}</p>
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {getServiceFeatures(activeService, activeService.category).map((feat) => (
+                  <span
+                    key={feat}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-brand-border font-semibold text-brand-ink"
+                  >
+                    <ShieldCheck className="w-3 h-3 text-brand-teal" />
+                    {feat}
+                  </span>
+                ))}
+              </div>
             </div>
           )}
         </section>
 
-        {/* Step 2: Location & Schedule */}
+        {/* Step 2: Patient */}
         <section className="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 space-y-4">
-          <h2 className="text-lg font-extrabold text-brand-ink">
-            2. Service Mode, Date & Time Slot
-          </h2>
+          <h2 className="text-lg font-extrabold text-brand-ink">2. Patient</h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            {[
-              { id: "HOME_VISIT", label: "Home Visit (Patna)" },
-              { id: "TELE_CONSULT", label: "Video Tele-Consult" },
-              { id: "EMERGENCY_COORDINATION", label: "Vaidya 24 Coordination" },
-            ].map((mode) => (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() =>
-                  setServiceLocationType(
-                    mode.id as "HOME_VISIT" | "TELE_CONSULT" | "EMERGENCY_COORDINATION"
-                  )
-                }
-                className={`py-3 px-3 rounded-xl border text-xs font-bold transition-colors ${
-                  serviceLocationType === mode.id
-                    ? "bg-brand-green text-white border-brand-green"
-                    : "bg-brand-surface text-brand-ink border-brand-border"
-                }`}
-              >
-                {mode.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-brand-muted mb-1.5">
-                Appointment Date
-              </label>
-              <input
-                type="date"
-                required
-                value={appointmentDate}
-                min={new Date().toISOString().slice(0, 10)}
-                onChange={(e) => setAppointmentDate(e.target.value)}
-                className="w-full px-3.5 py-3 rounded-xl border border-brand-border bg-brand-surface text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-brand-muted mb-1.5">
-                Preferred Time Slot
-              </label>
-              <select
-                value={appointmentTime}
-                onChange={(e) => setAppointmentTime(e.target.value)}
-                className="w-full px-3.5 py-3 rounded-xl border border-brand-border bg-brand-surface text-sm"
-              >
-                {TIME_SLOTS.map((slot) => (
-                  <option key={slot} value={slot}>
-                    {slot}
-                  </option>
-                ))}
-              </select>
+          <div>
+            <label className="block text-xs font-bold text-brand-muted mb-1.5">
+              Patient Selection
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {PATIENT_SELECTION_OPTIONS.map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => {
+                    setPatientGroup(opt);
+                    if (opt === "Male") setPatientGender("Male");
+                    else if (opt === "Female") setPatientGender("Female");
+                  }}
+                  className={`px-3.5 py-1.5 rounded-full border text-xs font-bold transition-colors ${
+                    patientGroup === opt
+                      ? "bg-brand-green text-white border-brand-green"
+                      : "bg-brand-surface text-brand-ink border-brand-border hover:bg-brand-green-light"
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
             </div>
           </div>
-        </section>
-
-        {/* Step 3: Patient & Address */}
-        <section className="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 space-y-4">
-          <h2 className="text-lg font-extrabold text-brand-ink">
-            3. Patient & Contact Details
-          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-1">
@@ -536,6 +564,97 @@ export function BookingWizardClient({
             </div>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-brand-muted mb-1">
+                Prescription Reference (PDF/Image Filename)
+                {activeService?.requiresPrescription ? " *" : ""}
+              </label>
+              <input
+                type="file"
+                accept=".pdf,.png,.jpg,.jpeg,.webp"
+                onChange={(e) =>
+                  setPrescriptionFileName(e.target.files?.[0]?.name || "")
+                }
+                className="w-full text-xs text-brand-muted file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-brand-green-light file:text-brand-green file:font-bold"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-brand-muted mb-1">
+                Clinical Notes / Allergies
+              </label>
+              <input
+                type="text"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Known drug allergies, mobility notes, etc."
+                className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-surface text-sm"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Step 3: Address & Schedule */}
+        <section className="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 space-y-4">
+          <h2 className="text-lg font-extrabold text-brand-ink">3. Address & Visit Schedule</h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {[
+              { id: "HOME_VISIT", label: "Home Visit (Patna)" },
+              { id: "TELE_CONSULT", label: "Video Tele-Consult" },
+              { id: "EMERGENCY_COORDINATION", label: "Vaidya 24 Coordination" },
+            ].map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() =>
+                  setServiceLocationType(
+                    mode.id as "HOME_VISIT" | "TELE_CONSULT" | "EMERGENCY_COORDINATION"
+                  )
+                }
+                className={`py-3 px-3 rounded-xl border text-xs font-bold transition-colors ${
+                  serviceLocationType === mode.id
+                    ? "bg-brand-green text-white border-brand-green"
+                    : "bg-brand-surface text-brand-ink border-brand-border"
+                }`}
+              >
+                {mode.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-brand-muted mb-1.5">
+                Appointment Date
+              </label>
+              <input
+                type="date"
+                required
+                value={appointmentDate}
+                min={new Date().toISOString().slice(0, 10)}
+                onChange={(e) => setAppointmentDate(e.target.value)}
+                className="w-full px-3.5 py-3 rounded-xl border border-brand-border bg-brand-surface text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-brand-muted mb-1.5">
+                Preferred Time Slot
+              </label>
+              <select
+                value={appointmentTime}
+                onChange={(e) => setAppointmentTime(e.target.value)}
+                className="w-full px-3.5 py-3 rounded-xl border border-brand-border bg-brand-surface text-sm"
+              >
+                {TIME_SLOTS.map((slot) => (
+                  <option key={slot} value={slot}>
+                    {slot}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
               <label className="block text-xs font-bold text-brand-muted mb-1">
@@ -587,41 +706,11 @@ export function BookingWizardClient({
               />
             </div>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-brand-muted mb-1">
-                Prescription Reference (PDF/Image Filename)
-              </label>
-              <input
-                type="file"
-                accept=".pdf,.png,.jpg,.jpeg,.webp"
-                onChange={(e) =>
-                  setPrescriptionFileName(e.target.files?.[0]?.name || "")
-                }
-                className="w-full text-xs text-brand-muted file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-brand-green-light file:text-brand-green file:font-bold"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-brand-muted mb-1">
-                Clinical Notes / Allergies
-              </label>
-              <input
-                type="text"
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Known drug allergies, mobility notes, etc."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border bg-brand-surface text-sm"
-              />
-            </div>
-          </div>
         </section>
 
         {/* Step 4: Payment & Consent */}
         <section className="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 space-y-4">
-          <h2 className="text-lg font-extrabold text-brand-ink">
-            4. Payment Preference & Consent
-          </h2>
+          <h2 className="text-lg font-extrabold text-brand-ink">4. Payment & Consent</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button
@@ -708,7 +797,11 @@ export function BookingWizardClient({
             <div className="flex justify-between gap-2">
               <span className="text-brand-muted">Base Rate</span>
               <span className="font-bold text-brand-ink">
-                {quotedAmountInr !== null ? `₹${quotedAmountInr}` : "Pending Quote"}
+                {bookingMode === "SERVICE" && activeService
+                  ? formatServicePrice(activeService)
+                  : quotedAmountInr !== null
+                    ? `₹${quotedAmountInr}`
+                    : "Pending Quote"}
               </span>
             </div>
             {discountResult && discountResult.discountAmountInr > 0 && (

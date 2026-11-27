@@ -3,15 +3,38 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Clock, FileCheck2 } from "lucide-react";
-import type { SeedCategory, SeedService } from "@/lib/seed-data";
+import { ArrowRight, Clock, FileCheck2, ShieldCheck } from "lucide-react";
+import {
+  formatServicePrice,
+  getServiceFeatures,
+  type SeedCategory,
+  type SeedService,
+} from "@/lib/seed-data";
 import { VERIFICATION_LABELS } from "@/lib/company";
 import { assetPath } from "@/lib/assets";
 import { useLanguage } from "./LanguageProvider";
 
-function getCardImage(moduleType: SeedCategory["moduleType"]): string {
-  if (moduleType === "AYURVEDIC_WELLNESS") return "/images/real-ayurveda.jpg";
-  if (moduleType === "DOCTOR_CONSULTATION") return "/images/real-doctor-consult.jpg";
+function getCardImage(service: SeedService & { category: SeedCategory }): string {
+  const catId = service.category.id;
+  const slug = service.slug;
+
+  if (catId === "cat_vaccinations") return "/images/svc-vaccination.jpg";
+  if (catId === "cat_injections") return "/images/svc-injection.jpg";
+  if (catId === "cat_wound_care") return "/images/svc-wound-care.jpg";
+  if (catId === "cat_iv_drips") return "/images/svc-iv-drip.jpg";
+  if (catId === "cat_respiratory") return "/images/svc-nebulisation.jpg";
+  if (catId === "cat_catheter_tube") return "/images/svc-bedside-care.jpg";
+  if (catId === "cat_diagnostics") {
+    return slug.includes("ecg") ? "/images/svc-ecg-diagnostics.jpg" : "/images/svc-blood-test.jpg";
+  }
+  if (catId === "cat_physio") return "/images/svc-bedside-care.jpg";
+  if (catId === "cat_emergency") return "/images/svc-ecg-diagnostics.jpg";
+  if (service.category.moduleType === "AYURVEDIC_WELLNESS") return "/images/real-ayurveda.jpg";
+  if (service.category.moduleType === "DOCTOR_CONSULTATION") {
+    return slug.includes("prescription") || slug.includes("advice")
+      ? "/images/svc-medical-care.jpg"
+      : "/images/real-doctor-consult.jpg";
+  }
   return "/images/real-home-nursing.jpg";
 }
 
@@ -28,7 +51,7 @@ export function ServiceCard({
       <div>
         <div className="relative h-40 w-full bg-brand-surface overflow-hidden">
           <Image
-            src={assetPath(getCardImage(service.category.moduleType))}
+            src={assetPath(getCardImage(service))}
             alt={service.name}
             fill
             className="object-cover"
@@ -68,6 +91,20 @@ export function ServiceCard({
       </div>
 
       <div className="p-5 pt-4 border-t border-brand-border/70 space-y-3">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-brand-ink">
+          {getServiceFeatures(service, service.category)
+            .filter((f) => f !== "Prescription required")
+            .map((feat) => (
+              <span
+                key={feat}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-brand-surface border border-brand-border font-medium"
+              >
+                <ShieldCheck className="w-3 h-3 text-brand-teal" />
+                {feat}
+              </span>
+            ))}
+        </div>
+
         <div className="flex items-center justify-between text-xs text-brand-muted">
           <span className="inline-flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 text-brand-teal" />
@@ -84,7 +121,7 @@ export function ServiceCard({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-base font-extrabold text-brand-green">
-              {service.basePriceInr !== null ? `₹${service.basePriceInr}` : t.cards.ratePending}
+              {service.basePriceInr !== null ? formatServicePrice(service) : t.cards.ratePending}
             </p>
             <p className="text-[11px] text-brand-muted">
               {service.verificationStatus === "VERIFIED"

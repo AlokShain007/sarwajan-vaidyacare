@@ -32,8 +32,12 @@ async function main() {
     },
   });
 
+  const activeCategorySlugs = new Set(SEED_CATEGORIES.map((c) => c.slug));
+  const activeServiceSlugs = new Set(SEED_SERVICES.map((s) => s.slug));
+
+  const categoryIdBySeedId = new Map<string, string>();
   for (const cat of SEED_CATEGORIES) {
-    await prisma.serviceCategory.upsert({
+    const savedCat = await prisma.serviceCategory.upsert({
       where: { slug: cat.slug },
       update: {
         name: cat.name,
@@ -47,15 +51,57 @@ async function main() {
       },
       create: cat,
     });
+    categoryIdBySeedId.set(cat.id, savedCat.id);
   }
 
   for (const svc of SEED_SERVICES) {
-    await prisma.service.upsert({
-      where: { slug: svc.slug },
-      update: {},
-      create: svc,
+    const resolvedCategoryId = categoryIdBySeedId.get(svc.categoryId) || svc.categoryId;
+    const svcData = { ...svc, categoryId: resolvedCategoryId };
+    const existing = await prisma.service.findFirst({
+      where: { OR: [{ id: svc.id }, { slug: svc.slug }] },
+      select: { id: true },
     });
+    if (existing) {
+      await prisma.service.update({
+        where: { id: existing.id },
+        data: {
+          slug: svcData.slug,
+          name: svcData.name,
+          categoryId: svcData.categoryId,
+          shortDescription: svcData.shortDescription,
+          fullDescription: svcData.fullDescription,
+          preparationNotes: svcData.preparationNotes,
+          durationMinutes: svcData.durationMinutes,
+          basePriceInr: svcData.basePriceInr,
+          pricingLabel: svcData.pricingLabel,
+          pricingSource: svcData.pricingSource,
+          sourceCapturedAt: svcData.sourceCapturedAt,
+          requiresPrescription: svcData.requiresPrescription,
+          isPublished: svcData.isPublished,
+          isFeatured: svcData.isFeatured,
+          displayOrder: svcData.displayOrder,
+        },
+      });
+    } else {
+      await prisma.service.create({ data: svcData });
+    }
   }
+
+  // Unpublish superseded initial seed services and deactivate superseded category
+  await prisma.service.updateMany({
+    where: {
+      slug: { notIn: Array.from(activeServiceSlugs) },
+      pricingSource: {
+        in: ["Public Reference Archive (2026-11-25)", "Reference Category (Unpriced in snapshot)"],
+      },
+    },
+    data: { isPublished: false, isFeatured: false },
+  });
+
+  await prisma.serviceCategory.updateMany({
+    where: { slug: { notIn: Array.from(activeCategorySlugs) } },
+    data: { isActive: false },
+  });
 
   for (const pkg of SEED_PACKAGES) {
     await prisma.carePackage.upsert({

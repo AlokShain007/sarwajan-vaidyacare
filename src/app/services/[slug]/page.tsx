@@ -4,6 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, FileCheck2, Info, ShieldCheck } from "lucide-react";
 import { getServiceBySlug, listServices } from "@/lib/store";
+import {
+  formatServicePrice,
+  getServiceFeatures,
+  getServicePatientOptions,
+} from "@/lib/seed-data";
 import { VERIFICATION_LABELS } from "@/lib/company";
 
 export const dynamic = "force-dynamic";
@@ -71,7 +76,7 @@ export default async function ServiceDetailPage({
           <div className="bg-brand-surface rounded-2xl border border-brand-border p-4">
             <p className="text-xs font-bold uppercase text-brand-muted">Provisional / Verified Fee</p>
             <p className="text-2xl font-extrabold text-brand-green mt-1">
-              {service.basePriceInr !== null ? `₹${service.basePriceInr}` : "Quote Pending"}
+              {service.basePriceInr !== null ? formatServicePrice(service) : "Quote Pending"}
             </p>
             <p className="text-[11px] text-brand-muted mt-0.5">{service.pricingLabel}</p>
           </div>
@@ -89,6 +94,21 @@ export default async function ServiceDetailPage({
               {service.requiresPrescription ? "Valid Rx Mandatory" : "Not mandatory (advisory)"}
             </p>
           </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {getServiceFeatures(service, service.category).map((feat) => (
+            <span
+              key={feat}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-surface border border-brand-border text-xs font-semibold text-brand-ink"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-brand-teal" />
+              {feat}
+            </span>
+          ))}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-teal-light/40 border border-brand-border text-xs font-semibold text-brand-ink">
+            Suitable for: {getServicePatientOptions(service).join(" / ")}
+          </span>
         </div>
 
         {service.preparationNotes && (
