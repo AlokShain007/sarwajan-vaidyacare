@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Registered office address, support email, and DPDP Grievance Officer details for SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED.",
+    "Patna office address, support email, and DPDP Grievance Officer details for Vaidya24.",
 };
 
 export default async function ContactPage() {
@@ -36,12 +36,11 @@ export default async function ContactPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="bg-white rounded-2xl border border-brand-border p-6 space-y-3">
           <MapPin className="w-6 h-6 text-brand-green" />
-          <h2 className="text-lg font-extrabold text-brand-ink">Registered Office</h2>
-          <p className="text-sm font-semibold text-brand-ink">{COMPANY_INFO.legalName}</p>
+          <h2 className="text-lg font-extrabold text-brand-ink">Patna Coordination Office</h2>
+          <p className="text-sm font-semibold text-brand-ink">{COMPANY_INFO.shortBrand}</p>
           <p className="text-sm text-brand-muted leading-relaxed">
             {COMPANY_INFO.registeredOffice}
           </p>
-          <p className="text-xs text-brand-muted">CIN: {COMPANY_INFO.cin}</p>
         </div>
 
         <div className="bg-white rounded-2xl border border-brand-border p-6 space-y-3">

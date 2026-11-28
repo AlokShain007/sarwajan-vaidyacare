@@ -1168,7 +1168,7 @@ export const SEED_SERVICES: SeedService[] = [
     durationMinutes: 30,
     basePriceInr: null,
     pricingLabel: "Pending Rate Card Configuration",
-    pricingSource: "Sarwajan VaidyaCare Launch Module",
+    pricingSource: "Vaidya24 Launch Module",
     sourceCapturedAt: "2026-11-26",
     verificationStatus: "REQUIRES_LICENSING_CHECK",
     requiresPrescription: false,
@@ -1189,7 +1189,7 @@ export const SEED_SERVICES: SeedService[] = [
     durationMinutes: 45,
     basePriceInr: null,
     pricingLabel: "Pending Rate Card Configuration",
-    pricingSource: "Sarwajan VaidyaCare – Vaidya 24 Module",
+    pricingSource: "Vaidya24 – Elder Care Module",
     sourceCapturedAt: "2026-11-26",
     verificationStatus: "DRAFT_PENDING_VERIFICATION",
     requiresPrescription: false,
@@ -1210,7 +1210,7 @@ export const SEED_SERVICES: SeedService[] = [
     durationMinutes: 20,
     basePriceInr: null,
     pricingLabel: "Pending Clinical Protocol Sign-off",
-    pricingSource: "Sarwajan VaidyaCare – Vaidya 24 Module",
+    pricingSource: "Vaidya24 – Elder Care Module",
     sourceCapturedAt: "2026-11-26",
     verificationStatus: "REQUIRES_LICENSING_CHECK",
     requiresPrescription: false,
@@ -1260,7 +1260,7 @@ export const SEED_PACKAGES: SeedPackage[] = [
   {
     id: "pkg_ayurveda_holistic",
     slug: "ayurvedic-prakriti-wellness-program",
-    name: "Sarwajan Holistic Ayurveda 3-Session Plan",
+    name: "Vaidya24 Holistic Ayurveda 3-Session Plan",
     tagline: "Personalized Prakriti consultation & 30-day lifestyle follow-up",
     description:
       "Initial BAMS physician consultation, tailored diet & Dinacharya plan, and two follow-up wellness reviews.",
@@ -1296,7 +1296,7 @@ export const SEED_CONTENT_BLOCKS: SeedContentBlock[] = [
     key: "launch_notice",
     title: "Service Launch & Pricing Notice",
     content:
-      "Sarwajan VaidyaCare Health Private Limited (Patna, Bihar) is completing final clinical onboarding and rate-card verification. Services marked 'Draft – Pending Verification' display provisional reference figures until confirmed by management.",
+      "Vaidya24 (Patna, Bihar) is completing final clinical onboarding and rate-card verification. Services marked 'Draft – Pending Verification' display provisional reference figures until confirmed by management.",
   },
   {
     key: "coverage_area",
@@ -1308,6 +1308,6 @@ export const SEED_CONTENT_BLOCKS: SeedContentBlock[] = [
     key: "grievance_officer",
     title: "DPDP Act 2023 Grievance Officer",
     content:
-      "Grievance Desk, SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED, Road No. 5B, S K Vihar Colony, Beur, Patna, Phulwari, Bihar – 800002. Email: vaidyacare.online@gmail.com | Mobile: +91 9708786223",
+      "Grievance Desk, Vaidya24, Road No. 5B, S K Vihar Colony, Beur, Patna, Phulwari, Bihar – 800002. Email: vaidyacare.online@gmail.com | Mobile: +91 9708786223",
   },
 ];

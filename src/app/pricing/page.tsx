@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Packages & Pricing",
   description:
-    "Comprehensive, transparent pricing database for Sarwajan VaidyaCare services and Vaidya 24 care packages with source verification status.",
+    "Comprehensive, transparent pricing database for Vaidya24 nursing services and care packages with source verification status.",
 };
 
 export default async function PricingPage() {
@@ -31,7 +31,7 @@ export default async function PricingPage() {
           Packages & Transparent Pricing
         </h1>
         <p className="text-sm sm:text-base text-brand-muted max-w-3xl">
-          All prices are fetched dynamically from the Sarwajan VaidyaCare database and can be updated
+          All prices are fetched dynamically from the Vaidya24 database and can be updated
           anytime from the Admin Dashboard. Provisional reference prices are marked{" "}
           <strong>Draft – Pending Verification</strong>; missing prices are never fabricated.
         </p>

@@ -18,7 +18,7 @@ export default async function ServicesPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="space-y-2">
         <p className="text-xs font-bold uppercase tracking-widest text-brand-teal">
-          Sarwajan VaidyaCare Service Directory
+          Vaidya24 Service Directory
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-ink">
           All Healthcare Services
@@ -26,7 +26,7 @@ export default async function ServicesPage() {
         <p className="text-sm sm:text-base text-brand-muted max-w-3xl">
           Every service displays its live verification status. Items marked{" "}
           <strong>Draft – Pending Verification</strong> reflect provisional reference baselines and
-          are subject to final rate and clinical approval by Sarwajan VaidyaCare management.
+          are subject to final rate and clinical approval by Vaidya24 management.
         </p>
       </div>
 

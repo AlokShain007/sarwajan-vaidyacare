@@ -120,7 +120,7 @@ function createInitialLocalDb(): LocalDbShape {
     users: [
       {
         id: "usr_admin_1",
-        name: "Sarwajan VaidyaCare Admin",
+        name: "Vaidya24 Admin",
         email: adminEmail,
         phone: "9000000001",
         passwordHash: adminHash,

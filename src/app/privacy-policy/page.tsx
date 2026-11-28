@@ -5,7 +5,7 @@ import { COMPANY_INFO } from "@/lib/company";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "DPDP Act 2023 aligned Privacy Policy for SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED.",
+    "DPDP Act 2023 aligned Privacy Policy for Vaidya24.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -18,8 +18,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <h1 className="text-3xl font-extrabold text-brand-ink mt-1">Privacy Policy</h1>
           <p className="text-xs text-brand-muted mt-1">
-            Operated by {COMPANY_INFO.legalName} (CIN: {COMPANY_INFO.cin}) · Draft Effective: 26
-            November 2026
+            Operated by {COMPANY_INFO.shortBrand} · Patna, Bihar · Draft Effective: 26 November 2026
           </p>
         </div>
 

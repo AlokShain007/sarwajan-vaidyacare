@@ -5,13 +5,13 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Answers regarding Sarwajan VaidyaCare bookings, verification status of pricing, prescriptions, refunds, and Vaidya 24 elder care.",
+    "Answers regarding Vaidya24 bookings, verification status of pricing, prescriptions, refunds, and elder care.",
 };
 
 const FAQS = [
   {
-    q: "Who operates Sarwajan VaidyaCare and Vaidya 24?",
-    a: "The platform is owned and operated independently by SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED (CIN: U86900BR2026PTC089367), incorporated on 6 November 2026 with its registered office at Beur, Phulwari, Patna, Bihar – 800002.",
+    q: "Who operates Vaidya24?",
+    a: "Vaidya24 operates independently in Patna, Bihar (Road No. 5B, S K Vihar Colony, Beur, Phulwari, Patna, Bihar – 800002), providing home nursing, bedside care, elder care, and urgent coordination.",
   },
   {
     q: "Why do some services say 'Draft – Pending Verification'?",

@@ -764,7 +764,7 @@ export function BookingWizardClient({
               className="mt-0.5 rounded border-brand-border text-brand-green"
             />
             <span>
-              I consent to SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED processing my health and
+              I consent to Vaidya24 processing my health and
               contact details for care coordination under the{" "}
               <Link href="/privacy-policy" className="underline font-semibold text-brand-green">
                 Privacy Policy (DPDP Act 2023)
@@ -864,7 +864,7 @@ export function BookingWizardClient({
           </div>
           <div className="flex items-center gap-2 text-[11px] text-brand-muted justify-center">
             <ShieldCheck className="w-3.5 h-3.5 text-brand-green" />
-            <span>SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED</span>
+            <span>Vaidya24 · Patna, Bihar</span>
           </div>
         </div>
       </aside>

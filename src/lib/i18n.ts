@@ -2,7 +2,7 @@ export type LanguageCode = "en" | "hi";
 
 export const TRANSLATIONS = {
   en: {
-    topNotice: "SARWAJAN VAIDYACARE · Immediate Home Nursing & Bedside Care · Patna",
+    topNotice: "Vaidya24 · Immediate Home Nursing & Bedside Care · Patna",
     emergencyCall: "Medical Emergency? Call 112 / 108",
     viewOnlyBanner:
       "Static View-Only Preview (GitHub Pages) — Interactive booking submissions, login, and admin database updates require Vercel + PostgreSQL deployment.",
@@ -55,7 +55,7 @@ export const TRANSLATIONS = {
       showcaseEyebrow: "Immediate Nursing At Home",
       showcaseHeading: "Fast, Hygienic & Dignified Bedside Support",
       scheduleVisit: "Book Next Available Nurse →",
-      vaidyaBadge: "24×7 Senior & Urgent Nursing Identity",
+      vaidyaBadge: "Vaidya24 Dedicated Care Identity",
       vaidyaHeading: "वैद्य 24: Immediate Senior Care & Urgent Nursing Coordination",
       vaidyaBody:
         "Built for Patna families who cannot wait in hospital queues—whether an elderly parent needs regular vitals and IV/catheter care, or you need rapid nursing support at home backed by clear 112 / 108 emergency escalation.",
@@ -85,7 +85,7 @@ export const TRANSLATIONS = {
     },
   },
   hi: {
-    topNotice: "सर्वजन वैद्यकेयर · त्वरित होम नर्सिंग एवं बेडसाइड देखभाल · पटना",
+    topNotice: "वैद्य 24 · त्वरित होम नर्सिंग एवं बेडसाइड देखभाल · पटना",
     emergencyCall: "चिकित्सा आपातकाल? 112 / 108 पर कॉल करें",
     viewOnlyBanner:
       "स्टैटिक व्यू-ओनली प्रीव्यू (GitHub Pages) — ऑनलाइन बुकिंग, लॉगिन और एडमिन अपडेट के लिए Vercel + PostgreSQL डिप्लॉयमेंट आवश्यक है।",
@@ -138,7 +138,7 @@ export const TRANSLATIONS = {
       showcaseEyebrow: "घर पर त्वरित नर्सिंग सेवा",
       showcaseHeading: "तेज़, स्वच्छ और सम्मानजनक बेडसाइड सहायता",
       scheduleVisit: "अगली उपलब्ध नर्स बुक करें →",
-      vaidyaBadge: "24×7 वरिष्ठ एवं त्वरित नर्सिंग पहचान",
+      vaidyaBadge: "वैद्य 24 समर्पित सेवा पहचान",
       vaidyaHeading: "वैद्य 24: त्वरित वरिष्ठ देखभाल और तत्काल नर्सिंग समन्वय",
       vaidyaBody:
         "पटना के उन परिवारों के लिए जिन्हें अस्पताल की कतारों के बिना घर पर विश्वसनीय नर्सिंग, IV/कैथेटर देखभाल और 112 / 108 आपातकालीन मार्गदर्शन के साथ त्वरित सहायता चाहिए।",

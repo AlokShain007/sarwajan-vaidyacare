@@ -132,7 +132,7 @@ export default async function ServiceDetailPage({
         <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-brand-border">
           <div className="flex items-center gap-2 text-xs text-brand-muted">
             <ShieldCheck className="w-4 h-4 text-brand-green" />
-            <span>Managed dynamically via Sarwajan VaidyaCare database</span>
+            <span>Managed dynamically via Vaidya24 database</span>
           </div>
           <Link
             href={`/book?service=${encodeURIComponent(service.slug)}`}

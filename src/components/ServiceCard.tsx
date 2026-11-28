@@ -59,11 +59,11 @@ export function ServiceCard({
           {service.category.isVaidya24Branded && (
             <div className="logo-surface absolute top-2.5 right-2.5 bg-white/95 rounded-lg px-2 py-1 shadow-sm">
               <Image
-                src={assetPath("/images/vaidya24-logo-horizontal.png")}
-                alt="Vaidya 24"
-                width={80}
-                height={32}
-                className="h-5 w-auto object-contain"
+                src={assetPath("/images/vaidya24-logo.jpg")}
+                alt="Vaidya24"
+                width={96}
+                height={36}
+                className="h-6 w-auto object-contain"
               />
             </div>
           )}

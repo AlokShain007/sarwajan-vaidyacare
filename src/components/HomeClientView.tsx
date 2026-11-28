@@ -459,11 +459,11 @@ export function HomeClientView({
                   </div>
                   <div className="logo-surface rounded-xl p-1 shrink-0">
                     <Image
-                      src={assetPath("/images/vaidya24-logo-vertical.png")}
+                      src={assetPath("/images/vaidya24-logo.jpg")}
                       alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
-                      width={96}
-                      height={112}
-                      className="h-11 w-auto object-contain shrink-0"
+                      width={130}
+                      height={48}
+                      className="h-10 w-auto object-contain shrink-0"
                     />
                   </div>
                 </div>
@@ -690,11 +690,11 @@ export function HomeClientView({
         <div className="bg-white rounded-3xl border border-brand-border p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-4 flex justify-center logo-surface rounded-2xl p-6 border border-brand-border">
             <Image
-              src={assetPath("/images/vaidya24-logo-vertical.png")}
+              src={assetPath("/images/vaidya24-logo.jpg")}
               alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
-              width={260}
-              height={300}
-              className="h-52 w-auto object-contain"
+              width={320}
+              height={120}
+              className="h-28 w-auto object-contain"
             />
           </div>
           <div className="lg:col-span-8 space-y-4">

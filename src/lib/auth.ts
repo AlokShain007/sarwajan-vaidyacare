@@ -21,7 +21,7 @@ function getAuthSecret(): string {
   if (!globalForSecret.__svFallbackSecret) {
     if (process.env.NODE_ENV === "production") {
       console.warn(
-        "[Sarwajan VaidyaCare] AUTH_SECRET is not set; using ephemeral runtime secret. Set AUTH_SECRET in Vercel environment variables for persistent sessions."
+        "[Vaidya24] AUTH_SECRET is not set; using ephemeral runtime secret. Set AUTH_SECRET in environment variables for persistent sessions."
       );
     }
     globalForSecret.__svFallbackSecret = crypto.randomBytes(32).toString("hex");

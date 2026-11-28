@@ -5,7 +5,7 @@ import { COMPANY_INFO } from "@/lib/company";
 export const metadata: Metadata = {
   title: "Cancellation & Refund Policy",
   description:
-    "Cancellation windows, rescheduling workflow, and refund timelines for Sarwajan VaidyaCare.",
+    "Cancellation windows, rescheduling workflow, and refund timelines for Vaidya24.",
 };
 
 export default function CancellationRefundPage() {

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Ayurvedic & Wellness",
   description:
-    "Preventive Ayurvedic consultations, Prakriti guidance, and holistic wellness programs by Sarwajan VaidyaCare.",
+    "Preventive Ayurvedic consultations, Prakriti guidance, and holistic wellness programs by Vaidya24.",
 };
 
 export default async function AyurvedicWellnessPage() {

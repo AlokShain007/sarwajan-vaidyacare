@@ -140,7 +140,7 @@ export default function AdminDashboardPage() {
         durationMinutes: 30,
         basePriceInr: parsedPrice,
         pricingLabel: parsedPrice !== null ? `₹${parsedPrice}` : "Pending Rate Verification",
-        pricingSource: "Sarwajan VaidyaCare Admin",
+        pricingSource: "Vaidya24 Admin",
         verificationStatus: newSvcStatus,
         requiresPrescription: false,
         isPublished: true,
@@ -267,7 +267,7 @@ export default function AdminDashboardPage() {
   if (!data) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-12 text-sm text-brand-muted">
-        Loading Sarwajan VaidyaCare Admin Dashboard...
+        Loading Vaidya24 Admin Dashboard...
       </div>
     );
   }
@@ -280,7 +280,7 @@ export default function AdminDashboardPage() {
             Centralized Operations Control
           </p>
           <h1 className="text-3xl font-extrabold text-brand-ink">
-            Sarwajan VaidyaCare Admin Dashboard
+            Vaidya24 Admin Dashboard
           </h1>
         </div>
       </div>

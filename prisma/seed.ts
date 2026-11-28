@@ -21,7 +21,7 @@ async function main() {
     where: { email: adminEmail },
     update: {},
     create: {
-      name: "Sarwajan VaidyaCare Admin",
+      name: "Vaidya24 Admin",
       email: adminEmail,
       phone: "9000000001",
       passwordHash: adminHash,
@@ -106,7 +106,7 @@ async function main() {
   for (const pkg of SEED_PACKAGES) {
     await prisma.carePackage.upsert({
       where: { slug: pkg.slug },
-      update: {},
+      update: { name: pkg.name },
       create: pkg,
     });
   }
@@ -122,7 +122,7 @@ async function main() {
   for (const block of SEED_CONTENT_BLOCKS) {
     await prisma.siteContentBlock.upsert({
       where: { key: block.key },
-      update: {},
+      update: { title: block.title, content: block.content },
       create: block,
     });
   }

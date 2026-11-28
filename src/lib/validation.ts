@@ -92,7 +92,7 @@ export const adminServiceSchema = z.object({
   durationMinutes: z.coerce.number().int().min(10).max(480).default(30),
   basePriceInr: z.union([z.coerce.number().int().min(0).max(200000), z.null()]).optional(),
   pricingLabel: z.string().trim().min(2).max(80).default("Verified Rate"),
-  pricingSource: z.string().trim().max(120).default("Sarwajan VaidyaCare Admin"),
+  pricingSource: z.string().trim().max(120).default("Vaidya24 Admin"),
   verificationStatus: z
     .enum(["VERIFIED", "DRAFT_PENDING_VERIFICATION", "REQUIRES_LICENSING_CHECK"])
     .default("DRAFT_PENDING_VERIFICATION"),

@@ -5,10 +5,10 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Sarwajan VaidyaCare Health Private Limited",
-    short_name: "VaidyaCare",
+    name: "Vaidya24",
+    short_name: "Vaidya24",
     description:
-      "Home healthcare, doctor consultation, Ayurvedic wellness, and Vaidya 24 elderly & emergency coordination in Bihar.",
+      "Immediate home nursing, bedside care, elder care, and emergency response coordination in Bihar.",
     start_url: process.env.NEXT_PUBLIC_BASE_PATH ? `${process.env.NEXT_PUBLIC_BASE_PATH}/` : "/",
     display: "standalone",
     background_color: "#F7FAF9",

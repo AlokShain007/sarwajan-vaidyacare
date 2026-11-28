@@ -14,12 +14,12 @@ export function Footer() {
     <footer className="bg-brand-ink text-white mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div className="space-y-3">
-          <div className="logo-surface bg-white rounded-xl p-2.5 inline-block">
+          <div className="logo-surface bg-white rounded-xl p-2 inline-block">
             <Image
-              src={assetPath("/images/vaidya24-logo-horizontal.png")}
+              src={assetPath("/images/vaidya24-logo.jpg")}
               alt="वैद्य 24 — Emergency Response | Elder Care | Bihar"
-              width={180}
-              height={72}
+              width={200}
+              height={74}
               className="h-12 w-auto object-contain"
             />
           </div>
@@ -27,14 +27,10 @@ export function Footer() {
             {COMPANY_INFO.shortBrand}
           </p>
           <p className="text-xs text-emerald-200 font-semibold leading-relaxed">
-            {COMPANY_INFO.legalName}
+            {COMPANY_INFO.subBrandTagline}
           </p>
           <p className="text-xs text-slate-300 leading-relaxed">
-            CIN: {COMPANY_INFO.cin}
-            <br />
-            Incorporated: {COMPANY_INFO.incorporationDate}
-            <br />
-            Regd. Office: {COMPANY_INFO.registeredOffice}
+            Office: {COMPANY_INFO.registeredOffice}
           </p>
         </div>
 
@@ -115,12 +111,12 @@ export function Footer() {
         </div>
 
         <div className="space-y-4">
-          <div className="logo-surface bg-white rounded-xl p-3 inline-block">
+          <div className="logo-surface bg-white rounded-xl p-2.5 inline-block">
             <Image
-              src={assetPath("/images/vaidya24-logo-horizontal.png")}
-              alt="Vaidya 24 — Emergency Response | Elder Care | Bihar"
+              src={assetPath("/images/vaidya24-logo.jpg")}
+              alt="Vaidya24 — Emergency Response | Elder Care | Bihar"
               width={210}
-              height={84}
+              height={78}
               className="h-14 w-auto object-contain"
             />
           </div>

@@ -15,14 +15,17 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY_INFO.siteUrl),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: `${COMPANY_INFO.shortBrand} — Immediate Home Nursing, Bedside Care & Vaidya 24 | Patna`,
     template: `%s | ${COMPANY_INFO.shortBrand}`,
   },
   description:
-    "Immediate home nursing and quick bedside support operated by SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED in Patna, Bihar. Injections, IV drips, wound dressing, catheter care, nebulisation, vaccinations, and Vaidya 24 urgent care.",
+    "Immediate home nursing and quick bedside support by Vaidya24 in Patna, Bihar. Injections, IV drips, wound dressing, catheter care, nebulisation, vaccinations, and 24×7 elder & urgent care.",
   keywords: [
-    "Sarwajan VaidyaCare",
+    "Vaidya24",
     "Vaidya 24 Bihar",
     "home nursing Patna",
     "immediate nurse home visit Patna",

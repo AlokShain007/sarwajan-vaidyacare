@@ -1,10 +1,10 @@
 export const COMPANY_INFO = {
-  legalName: "SARWAJAN VAIDYACARE HEALTH PRIVATE LIMITED",
-  shortBrand: "Sarwajan VaidyaCare",
+  legalName: "Vaidya24",
+  shortBrand: "Vaidya24",
   subBrand: "वैद्य 24",
-  subBrandTagline: "24×7 Emergency Response & Elder Care",
-  cin: "U86900BR2026PTC089367",
-  incorporationDate: "6 November 2026",
+  subBrandTagline: "Emergency Response | Elder Care | Bihar",
+  cin: "",
+  incorporationDate: "",
   registeredOffice:
     "Road No. 5B, S K Vihar Colony, Beur, Patna, Phulwari, Bihar – 800002, India",
   city: "Patna",
@@ -15,7 +15,7 @@ export const COMPANY_INFO = {
   supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || "+91 9708786223",
   supportPhoneTel: "+919708786223",
   supportWhatsapp: process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP || "919708786223",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sarwajanvaidyacare.in",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://vaidya24.in",
   emergencyHelplines: {
     nationalEmergency: "112",
     ambulance: "108",

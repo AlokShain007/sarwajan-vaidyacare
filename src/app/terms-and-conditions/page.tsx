@@ -5,7 +5,7 @@ import { COMPANY_INFO } from "@/lib/company";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms of Service governing the Sarwajan VaidyaCare and Vaidya 24 healthcare coordination platform.",
+    "Terms of Service governing the Vaidya24 healthcare and home nursing coordination platform.",
 };
 
 export default function TermsPage() {
@@ -18,16 +18,16 @@ export default function TermsPage() {
           </p>
           <h1 className="text-3xl font-extrabold text-brand-ink mt-1">Terms & Conditions</h1>
           <p className="text-xs text-brand-muted mt-1">
-            {COMPANY_INFO.legalName} · CIN: {COMPANY_INFO.cin} · Jurisdiction: Patna, Bihar
+            {COMPANY_INFO.shortBrand} · Jurisdiction: {COMPANY_INFO.jurisdiction}
           </p>
         </div>
 
         <section className="space-y-2 text-sm text-brand-muted leading-relaxed">
           <h2 className="text-lg font-bold text-brand-ink">1. Platform Role</h2>
           <p>
-            {COMPANY_INFO.legalName} operates Sarwajan VaidyaCare and its Vaidya 24 service line as
-            a healthcare technology and care coordination platform connecting patients with verified
-            qualified nurses, physicians, physiotherapists, and BAMS practitioners.
+            {COMPANY_INFO.shortBrand} operates as a home nursing, bedside care, and healthcare
+            coordination platform connecting patients with verified qualified nurses, clinicians,
+            physiotherapists, and BAMS practitioners.
           </p>
         </section>
 
